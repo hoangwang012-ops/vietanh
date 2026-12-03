@@ -167,8 +167,8 @@
             aria-label="Bật hoặc tắt âm thanh hiệu ứng"
             class="hidden lg:inline-flex btn-press px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-base font-semibold items-center gap-2 shrink-0"
           >
-            <span id="mute-icon-desktop">🔊</span>
-            <span id="mute-label-desktop">Hiệu ứng bật</span>
+            <span id="mute-icon-desktop"></span>
+            <span id="mute-label-desktop"></span>
           </button>
         </div>
       </div>
@@ -2143,7 +2143,128 @@ acceptedAlternatives: [
 "In the early morning, the seaside city has a rare, fresh, and peaceful beauty. The first sunbeams sparkle on the blue water while gentle waves wash onto the sandy beach. Along the coastal park, residents walk leisurely and enjoy the cool ocean breeze."
 ],
 keywords: ["early", "morning", "coastal", "seaside", "city", "peaceful", "beauty", "sunlight", "sparkle", "blue", "water", "waves", "sandy", "shore", "beach", "park", "residents", "stroll", "walk", "breeze", "ocean"]
-}
+},
+      // --- PHẦN 1: CHỦ ĐỀ KHÍ HẬU (5 BÀI) ---
+      {
+        id: "clim-1",
+        tier: "1",
+        focus: "Khí hậu • Câu đơn mở rộng Chủ ngữ & Trạng ngữ",
+        vi: "Khí hậu nhiệt đới gió mùa ở miền Trung Việt Nam mang lại mùa hè nắng ấm và mùa mưa rõ rệt.",
+        hints: {
+          subject: "The tropical monsoon climate in central Vietnam",
+          verb: "brings warm sunny summers and a distinct rainy season",
+          adverbial: "in central Vietnam"
+        },
+        vocab: ["tropical monsoon climate (khí hậu nhiệt đới gió mùa)", "central Vietnam (miền Trung Việt Nam)", "distinct rainy season (mùa mưa rõ rệt)"],
+        modelEn: "The tropical monsoon climate in central Vietnam brings warm sunny summers and a distinct rainy season.",
+        acceptedAlternatives: [
+          "The tropical monsoon climate in central Vietnam brings sunny summers and a clear rainy season."
+        ],
+        keywords: ["tropical", "monsoon", "climate", "central", "vietnam", "brings", "warm", "sunny", "summers", "rainy", "season"]
+      },
+      {
+        id: "clim-2",
+        tier: "2A",
+        focus: "Khí hậu • Câu kép với 'so' & mở rộng trạng ngữ",
+        vi: "Nhiệt độ trung bình toàn cầu đang tăng lên mỗi năm, vì vậy hiện tượng thời tiết cực đoan xảy ra thường xuyên hơn.",
+        hints: {
+          subject: "Vế 1: The average global temperature / Vế 2: extreme weather events",
+          verb: "Vế 1: is rising / Vế 2: occur / happen",
+          adverbial: "Vế 1: every year / Vế 2: more frequently"
+        },
+        vocab: ["average global temperature (nhiệt độ trung bình toàn cầu)", "rise (tăng lên)", "extreme weather events (hiện tượng thời tiết cực đoan)", "more frequently (thường xuyên hơn)"],
+        modelEn: "The average global temperature is rising every year, so extreme weather events occur more frequently.",
+        acceptedAlternatives: [
+          "Global average temperatures are rising every year, so extreme weather events happen more often."
+        ],
+        keywords: ["average", "global", "temperature", "rising", "every", "year", "so", "extreme", "weather", "events", "occur", "happen", "frequently", "often"]
+      },
+      {
+        id: "clim-3",
+        tier: "2B",
+        focus: "Khí hậu • Câu phức chỉ Nhượng bộ (Although) & Nguyên nhân (because)",
+        vi: "Mặc dù mùa khô ở cao nguyên kéo dài nhiều tháng, không khí buổi tối vẫn rất mát mẻ vì khu vực này nằm ở độ cao lớn.",
+        hints: {
+          subject: "Although the dry season in the highlands / the evening air",
+          verb: "lasts for many months / stays very cool",
+          adverbial: "because the region is located at a high altitude"
+        },
+        vocab: ["dry season (mùa khô)", "highlands (cao nguyên)", "last for many months (kéo dài nhiều tháng)", "high altitude (độ cao lớn)"],
+        modelEn: "Although the dry season in the highlands lasts for many months, the evening air stays very cool because the region is located at a high altitude.",
+        acceptedAlternatives: [
+          "Although the dry season in the highlands lasts many months, the air at night is still very cool because the area is at a high altitude."
+        ],
+        keywords: ["although", "dry", "season", "highlands", "lasts", "months", "evening", "air", "cool", "because", "region", "area", "high", "altitude"]
+      },
+      {
+        id: "clim-4",
+        tier: "2B",
+        focus: "Khí hậu • Câu phức Điều kiện (If)",
+        vi: "Nếu chúng ta trồng thêm nhiều cây xanh và sử dụng năng lượng tái tạo, chúng ta sẽ giảm thiểu được tác động của biến đổi khí hậu.",
+        hints: {
+          subject: "If we / we",
+          verb: "plant more green trees and use renewable energy / will reduce the impact of climate change",
+          adverbial: "(Mệnh đề điều kiện loại 1)"
+        },
+        vocab: ["plant more green trees (trồng thêm nhiều cây xanh)", "renewable energy (năng lượng tái tạo)", "reduce the impact (giảm thiểu tác động)", "climate change (biến đổi khí hậu)"],
+        modelEn: "If we plant more green trees and use renewable energy, we will reduce the impact of climate change.",
+        acceptedAlternatives: [
+          "If we plant more trees and use renewable energy, we will minimize the effects of climate change."
+        ],
+        keywords: ["if", "plant", "more", "trees", "use", "renewable", "energy", "will", "reduce", "minimize", "impact", "effects", "climate", "change"]
+      },
+      {
+        id: "clim-5",
+        tier: "3",
+        focus: "Khí hậu • Đoạn văn về sự khác biệt khí hậu hai miền",
+        vi: "Khí hậu ở miền Bắc và miền Nam Việt Nam có nhiều nét khác biệt thú vị. Trong khi miền Bắc có bốn mùa rõ rệt với mùa đông se lạnh, thì miền Nam lại ấm áp quanh năm với hai mùa mưa và nắng. Nhờ sự đa dạng khí hậu này, du khách có thể khám phá vẻ đẹp thiên nhiên Việt Nam vào bất kỳ thời điểm nào trong năm.",
+        hints: {
+          subject: "The climate in northern and southern Vietnam / travelers",
+          verb: "has many interesting differences / can explore Vietnam's natural beauty",
+          adverbial: "while the North has four distinct seasons / the South stays warm year-round / at any time of the year"
+        },
+        vocab: ["northern and southern Vietnam (miền Bắc và miền Nam Việt Nam)", "four distinct seasons (bốn mùa rõ rệt)", "warm year-round (ấm áp quanh năm)", "climate diversity (sự đa dạng khí hậu)"],
+        modelEn: "The climate in northern and southern Vietnam has many interesting differences. While the North has four distinct seasons with chilly winters, the South stays warm year-round with two seasons: rainy and sunny. Thanks to this climate diversity, travelers can explore Vietnam's natural beauty at any time of the year.",
+        acceptedAlternatives: [
+          "The climate in North and South Vietnam has many interesting differences. While the North has four clear seasons with cold winters, the South is warm all year round with rainy and dry seasons. Thanks to this diverse climate, tourists can explore Vietnam's nature at any time of year."
+        ],
+        keywords: ["climate", "northern", "southern", "vietnam", "differences", "while", "north", "four", "seasons", "winters", "south", "warm", "year-round", "rainy", "sunny", "diversity", "travelers", "tourists", "explore", "beauty"]
+      },
+      // --- PHẦN 2: CHỦ ĐỀ GIAO TIẾP THỰC TẾ HẰNG NGÀY (5 BÀI) ---
+      {
+        id: "comm-1",
+        tier: "1",
+        focus: "Giao tiếp • Câu đơn mở rộng Động từ & Trạng ngữ lịch sự",
+        vi: "Bạn có thể vui lòng nói chậm lại một chút để tôi hiểu rõ từng từ trong cuộc trò chuyện được không?",
+        hints: {
+          subject: "Could you",
+          verb: "please speak a little more slowly",
+          adverbial: "so that I can understand every word clearly in the conversation"
+        },
+        vocab: ["speak a little more slowly (nói chậm lại một chút)", "understand every word clearly (hiểu rõ từng từ)", "conversation (cuộc trò chuyện)"],
+        modelEn: "Could you please speak a little more slowly so that I can understand every word clearly in the conversation?",
+        acceptedAlternatives: [
+          "Can you please speak a bit slower so I can clearly understand every word in our conversation?"
+        ],
+        keywords: ["could", "can", "please", "speak", "little", "bit", "slowly", "slower", "understand", "every", "word", "clearly", "conversation"]
+      },
+      {
+        id: "comm-2",
+        tier: "2A",
+        focus: "Giao tiếp • Câu kép kết nối làm quen",
+        vi: "Đây là lần đầu tiên tôi đến thăm thành phố Tuy Hòa, và tôi thực sự ấn tượng bởi sự thân thiện của người dân nơi đây.",
+        hints: {
+          subject: "Vế 1: This / Vế 2: I",
+          verb: "Vế 1: is my first time visiting Tuy Hoa City / Vế 2: am truly impressed by",
+          adverbial: "Vế 2: the friendliness of the local people here"
+        },
+        vocab: ["first time visiting (lần đầu tiên đến thăm)", "be truly impressed by (thực sự ấn tượng bởi)", "friendliness (sự thân thiện)", "local people (người dân địa phương)"],
+        modelEn: "This is my first time visiting Tuy Hoa City, and I am truly impressed by the friendliness of the local people here.",
+        acceptedAlternatives: [
+          "It is my first time visiting Tuy Hoa City, and I am really impressed with the friendliness of local people here."
+        ],
+        keywords: ["first", "time", "visiting", "tuy", "hoa", "city", "and", "truly", "really", "impressed", "friendliness", "local", "people", "here"]
+      }
 
 
 
@@ -2289,8 +2410,8 @@ keywords: ["early", "morning", "coastal", "seaside", "city", "peaceful", "beauty
     }
 
     function updateMuteButtons() {
-      const icon = appState.muted ? "🔇" : "🔊";
-      const desktopLabel = appState.muted ? "Đã tắt hiệu ứng" : "Hiệu ứng bật";
+      const icon = appState.muted ? "🔇" : "";
+      const desktopLabel = appState.muted ? "Đã tắt hiệu ứng" : "";
       const mobileLabel = appState.muted ? "Tắt" : "Âm thanh";
 
       document.getElementById("mute-icon-desktop").textContent = icon;
