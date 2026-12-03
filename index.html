@@ -1,0 +1,3238 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUYỆN DỊCH VIỆT → ANH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --font-scale: 1;
+    }
+
+    html {
+      font-size: calc(18px * var(--font-scale));
+    }
+
+    @media (min-width: 768px) {
+      html {
+        font-size: calc(19.5px * var(--font-scale));
+      }
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .card-surface {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn-press {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+
+    .btn-press:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, -16px, 0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 40px), 100vh, 0) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -18px;
+      z-index: 60;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall var(--duration, 2.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-feedback {
+      animation: slideUpFade 0.24s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-900">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- App Title & Subtitle -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-extrabold text-xl sm:text-2xl shadow-sm shrink-0">
+              V→E  
+            </div>
+            <div>
+              <h1 class=" text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-red-900 leading-tight">
+  LUYỆN DỊCH VIỆT → ANH
+</h1>
+
+              <p class="whitespace-nowrap text-sm sm:text-base text-slate-600 font-medium mt-0.5">
+                Câu đơn mở rộng • Câu kép mở rộng • Đoạn văn
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Mute Toggle -->
+          <button
+            id="mute-btn-mobile"
+            type="button"
+            onclick="toggleMute()"
+            aria-label="Bật hoặc tắt âm thanh hiệu ứng"
+            class="lg:hidden btn-press px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm sm:text-base font-semibold flex items-center gap-1.5 shrink-0"
+          >
+            <span id="mute-icon-mobile">🔊</span>
+            <span id="mute-label-mobile">Âm thanh</span>
+          </button>
+        </div>
+
+        <!-- Primary Mode Switcher (Bài học / Bài tập) -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
+          <div role="tablist" aria-label="Chế độ học tập" class="inline-flex w-full sm:w-auto p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
+            <button
+              id="mode-lessons-btn"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              onclick="setMainMode('lessons')"
+              class="btn-press flex-1 sm:flex-initial px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-base sm:text-lg font-bold bg-blue-600 text-white shadow-xs transition"
+            >
+              📘 Bài học
+            </button>
+            <button
+              id="mode-practice-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              onclick="setMainMode('practice')"
+              class="btn-press flex-1 sm:flex-initial px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-base sm:text-lg font-bold text-slate-700 hover:text-slate-950 transition"
+            >
+              ✍️ Bài tập
+            </button>
+                      <button
+              id="open-guide-btn"
+              type="button"
+              onclick="toggleGuideModal(true)"
+              class="btn-press flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-base sm:text-lg font-bold text-indigo-700 hover:bg-indigo-50 transition"
+            >
+              📖 Hướng dẫn
+            </button>
+
+</div>
+
+          <!-- Desktop Mute Toggle -->
+          <button
+            id="mute-btn-desktop"
+            type="button"
+            onclick="toggleMute()"
+            aria-label="Bật hoặc tắt âm thanh hiệu ứng"
+            class="hidden lg:inline-flex btn-press px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-base font-semibold items-center gap-2 shrink-0"
+          >
+            <span id="mute-icon-desktop">🔊</span>
+            <span id="mute-label-desktop">Hiệu ứng bật</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Speech, Voice & Font Size Control Bar -->
+      <div class="mt-3.5 pt-3.5 border-t border-slate-100 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 text-sm sm:text-base">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="font-semibold text-slate-700">🎙️ Giọng đọc tiếng Anh:</span>
+          <select
+            id="voice-select"
+            aria-label="Chọn giọng đọc tiếng Anh"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 max-w-full"
+          >
+            <option value="">Đang tải giọng đọc...</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between sm:justify-start gap-3 sm:gap-4">
+          <div class="flex items-center gap-2">
+            <label for="rate-select" class="font-semibold text-slate-700 whitespace-nowrap">⚡ Tốc độ đọc:</label>
+            <select
+              id="rate-select"
+              aria-label="Chọn tốc độ đọc tiếng Anh"
+              onchange="updateSpeechRate(this.value)"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="0.75">0.75x (Chậm rõ)</option>
+              <option value="0.9">0.9x (Hơi chậm)</option>
+              <option value="1" selected>1.0x (Tự nhiên)</option>
+              <option value="1.15">1.15x (Nhanh)</option>
+            </select>
+            <button
+              type="button"
+              onclick="stopSpeech()"
+              class="btn-press px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm sm:text-base font-semibold"
+              title="Dừng đọc"
+            >
+            ⏹ Dừng
+            </button>
+          </div>
+
+          
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Toast / Status Banner for Speech or Actions -->
+    <div id="status-banner" class="hidden mb-5 px-4 py-3 rounded-2xl border text-sm font-medium animate-feedback" role="status"></div>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: BÀI HỌC (LESSONS)                              -->
+    <!-- ===================================================== -->
+    <section id="lessons-section" aria-labelledby="lessons-heading" class="space-y-8">
+      <div class="card-surface rounded-3xl p-5 sm:p-7 bg-gradient-to-r from-blue-50/80 via-white to-indigo-50/70">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold mb-2">
+              HƯỚNG DẪN TƯ DUY DỊCH TỪ CỐT LÕI ĐẾN MỞ RỘNG
+            </span>
+            <h2 id="lessons-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Lộ trình 3 tầng cấu trúc dịch Việt – Anh chuẩn tự nhiên
+            </h2>
+            <p class="mt-1.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+              Thay vì dịch từng từ rời rạc theo thứ tự tiếng Việt, hãy xác định <strong>Chủ ngữ (S)</strong>, <strong>Động từ (V)</strong>, mở rộng bằng <strong>Trạng ngữ (Adv: nơi chốn, cách thức, thời gian, mục đích)</strong>, rồi nối vế câu kép hoặc liên kết đoạn văn mạch lạc.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <a href="#tier-1-lesson" onclick="playUiTap()" class="px-3.5 py-2 rounded-xl bg-white border border-red-200 text-red-700 hover:bg-blue-50 text-xs sm:text-sm font-bold">
+              1. CÂU ĐƠN MỞ RỘNG
+            </a>
+            <a href="#tier-2-lesson" onclick="playUiTap()" class="px-3.5 py-2 rounded-xl bg-white border border-blue-200 text-red-700 hover:bg-blue-50 text-xs sm:text-sm font-bold">
+              2A. CÂU KÉP MỞ RỘNG
+            </a>
+             <a href="#tier-2b-lesson" onclick="playUiTap()" class="px-3.5 py-2 rounded-xl bg-white border border-red-200 text-red-700 hover:bg-blue-50 text-xs sm:text-sm font-bold">
+              2B. CÂU PHỨC
+            </a>
+
+            <a href="#tier-3-lesson" onclick="playUiTap()" class="px-3.5 py-2 rounded-xl bg-white border border-blue-200 text-red-700 hover:bg-blue-50 text-xs sm:text-sm font-bold">
+              3. CÁC ĐOẠN VĂN
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Lesson Tiers Container -->
+      <div id="lessons-container" class="space-y-10"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: BÀI TẬP (PRACTICE EXERCISES)                   -->
+    <!-- ===================================================== -->
+    <section id="practice-section" aria-labelledby="practice-heading" class="hidden space-y-6">
+      <!-- Filter, Score & Progress Dashboard -->
+      <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 id="practice-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Bài tập thực hành dịch Việt → Anh
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-0.5">
+              Dịch câu hoặc đoạn văn sang tiếng Anh, bấm <strong>Kiểm tra</strong> để nhận phản hồi chi tiết và tích lũy điểm.
+            </p>
+          </div>
+
+          <!-- Score & Completion Stats -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
+              <div class="text-xs font-semibold uppercase tracking-wide text-amber-700">Điểm số</div>
+              <div id="score-display" class="text-lg sm:text-xl font-extrabold">0 điểm</div>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <div class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Đã hoàn thành</div>
+              <div id="completed-count-display" class="text-lg sm:text-xl font-extrabold">0 / 0 câu</div>
+            </div>
+            <button
+              type="button"
+              onclick="resetPracticeProgress()"
+              class="btn-press px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold"
+            >
+              ↺ Làm lại bộ lọc
+            </button>
+          </div>
+        </div>
+
+        <!-- Tier Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-red-100">
+            <div id="tier-filter-group" role="group" aria-label="Lọc theo cấp độ bài tập" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" onclick="setPracticeFilter('all')" class="tier-filter-btn btn-press px-4 py-2 rounded-xl text-blue-xs sm:text-sm font-bold bg-blue-600 text-white shadow-xs">
+              TẤT CẢ
+            </button>
+            <button type="button" data-filter="01" onclick="setPracticeFilter('01')" class="tier-filter-btn btn-press px-4 py-2 rounded-xl text-xs sm:text-blue-sm font-bold bg-slate-100 text-green-700 hover:bg-slate-200">
+              A. CÂU ĐƠN &amp; MỞ RỘNG TỪNG PHẦN (4 dạng)
+            </button>
+            <button type="button" data-filter="02" onclick="setPracticeFilter('02')" class="tier-filter-btn btn-press px-4 py-2 rounded-xl text-xs sm:text-blue-sm font-bold bg-slate-100 text-green-700 hover:bg-slate-200">
+              B. CÂU KÉP &amp; MỞ RỘNG TỪNG PHẦN (4 dạng)
+            </button>
+            </div>
+            
+            <div id="tier-filter-group" role="group" aria-label="Lọc theo cấp độ bài tập" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="1" onclick="setPracticeFilter('1')" class="tier-filter-btn btn-press px-4 py-2 rounded-xl text-xs sm:text-red-sm font-bold bg-slate-100 text-red-700 hover:bg-red-200">
+            1. CÂU ĐƠN → MỞ RỘNG
+            </button>
+            
+            <button type="button" data-filter="2A" onclick="setPracticeFilter('2A')" class="tier-filter-btn btn-press px-4 py-2 rounded-xl text-red-xs sm:text-sm font-bold bg-slate-100 text-red-700 hover:bg-slate-200">
+              2A. CÂU KÉP → MỞ RỘNG
+            </button>
+            <button type="button" data-filter="2B" onclick="setPracticeFilter('2B')" class="tier-filter-btn btn-press px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-red-700 hover:bg-slate-200">
+              2B. CÂU PHỨC (because, although, when, if, who, which)
+            </button>
+            <button type="button" data-filter="3" onclick="setPracticeFilter('3')" class="tier-filter-btn btn-press px-4 py-2 rounded-xl text-red-xs sm:text-sm font-bold bg-slate-100 text-red-700 hover:bg-slate-200">
+              3. CÁC ĐOẠN VĂN
+            </button>
+          </div>
+
+          <span id="filter-item-count" class="text-xs sm:text-sm font-semibold text-slate-500"></span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div>
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 mb-1.5">
+            <span>Tiến độ hoàn thành</span>
+            <span id="progress-percent-text">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden border border-slate-200/70">
+            <div
+              id="progress-bar-fill"
+              class="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-300 rounded-full"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completion Celebration Banner (shown when all items in current view are completed) -->
+      <div id="set-completed-banner" class="hidden card-surface rounded-3xl p-6 bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 border-emerald-300 animate-feedback">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="text-lg sm:text-xl font-extrabold text-emerald-900">
+              🎉 Chúc mừng! Bạn đã hoàn thành toàn bộ bài tập trong mục này!
+            </div>
+            <p class="text-sm sm:text-base text-emerald-800 mt-1">
+              Bạn có thể nghe lại đáp án mẫu, chuyển sang tầng bài tập khác hoặc bấm làm lại để luyện phản xạ nhanh hơn.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="triggerCelebration()"
+            class="btn-press px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shrink-0"
+          >
+            ✨ Phát lại hiệu ứng chúc mừng
+          </button>
+        </div>
+      </div>
+
+      <!-- Exercises List Container -->
+      <div id="exercises-container" class="space-y-5"></div>
+    </section>
+  </main>
+  <!-- ===================================================== -->
+  <!-- MODAL HƯỚNG DẪN SỬ DỤNG CHI TIẾT                      -->
+  <!-- ===================================================== -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" onclick="if(event.target === this) toggleGuideModal(false)">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 animate-feedback">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl">📖</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">HƯỚNG DẪN SỬ DỤNG</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Quy trình luyện dịch Việt – Anh chuẩn cấu trúc &amp; phản xạ</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleGuideModal(false)" class="btn-press w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+        <!-- Bước 1 -->
+        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
+          <div class="font-extrabold text-blue-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center">1</span>
+            <span>Học tư duy mở rộng ở tab "📘 Bài học"</span>
+          </div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            Xem phân tích từ khung câu cốt lõi <strong>S + V + O</strong> rồi mở rộng dần từng thành phần (Chủ ngữ, Động từ, Trạng ngữ), lên câu kép và đoạn văn. Bấm <strong>🔊 Nghe đọc</strong> để làm quen ngữ điệu chuẩn.
+          </p>
+        </div>
+
+        <!-- Bước 2 -->
+        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+          <div class="font-extrabold text-indigo-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">2</span>
+            <span>Thực hành ở tab "✍️ Bài tập"</span>
+          </div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            Lọc bài tập từ mức dễ (<strong>0A. Câu đơn</strong>, <strong>0B. Câu kép</strong>) đến nâng cao (<strong>1 → 3</strong>). Dựa vào gợi ý <strong>S / V / Adv</strong> để gõ câu dịch hoặc bấm <strong>🎤 Nói tiếng Anh</strong> để đọc trực tiếp vào ô.
+          </p>
+        </div>
+
+        <!-- Bước 3 -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <div class="font-extrabold text-emerald-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">3</span>
+            <span>Tự động chấm điểm &amp; Âm thanh</span>
+          </div>
+          <ul class="text-slate-700 text-sm space-y-1 list-disc list-inside">
+            <li>Không cần bấm nút Kiểm tra: hệ thống <strong>tự động chấm</strong> ngay khi bạn gõ dấu chấm cuối câu hoặc ngừng gõ <strong>1,2 giây</strong>.</li>
+            <li><strong>Làm đúng:</strong> Phát tiếng <strong>chuông nhạc vui</strong> (cộng 15–20 điểm).</li>
+            <li><strong>Chưa đạt:</strong> Phát âm <strong>còi trầm "èè"</strong> và liệt kê các từ khóa còn thiếu để bạn sửa lại ngay.</li>
+          </ul>
+        </div>
+
+        <!-- Bước 4 -->
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+          <div class="font-extrabold text-amber-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center">4</span>
+            <span>Tùy chỉnh Giọng đọc &amp; Tốc độ</span>
+          </div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            Chọn giọng đọc bản xứ (Anh - Mỹ / Anh - Anh) và chỉnh <strong>Tốc độ đọc (0.75x – 1.15x)</strong> trên thanh công cụ. Nếu làm bài ở nơi yên tĩnh, bấm nút <strong>🔊 Âm thanh</strong> ở góc phải để tắt hiệu ứng chuông/còi.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="toggleGuideModal(false)" class="btn-press px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base shadow-xs">
+          Đã hiểu, bắt đầu luyện tập!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+      <span>LUYỆN DỊCH VIỆT SANG ANH • Thiết kế tối ưu cho học tập trên máy tính và điện thoại</span>
+      <span>Mẹo: Nhấn <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 font-semibold">Ctrl/Cmd + Enter</kbd> trong ô dịch để kiểm tra nhanh</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA: LESSONS & PRACTICE EXERCISES ACROSS 3 TIERS
+    // =========================================================================
+
+    const TIER_META = {
+            "01": {
+        id: "01",
+        anchorId: "tier-01-lesson",
+        title: "A. CÂU ĐƠN & MỞ RỘNG TỪNG THÀNH PHẦN(S / V / Adv)",
+        badgeClass: "bg-sky-100 text-red-800 border-sky-200",
+        accentBorder: "border-l-sky-600",
+        summary: "Luyện dịch từ khung câu đơn S–V–O cốt lõi đến việc mở rộng riêng từng thành phần: Chủ ngữ, Động từ và Trạng ngữ.",
+        formula: "S + V + O → Mở rộng S / Mở rộng V / Mở rộng Adv"
+      },
+      "02": {
+        id: "02",
+        anchorId: "tier-02-lesson",
+        title: "B. CÂU KÉP & MỞ RỘNG TỪNG THÀNH PHẦN (S / V / Adv)",
+        badgeClass: "bg-purple-100 text-red-800 border-purple-200",
+        accentBorder: "border-l-purple-600",
+        summary: "Luyện ghép 2 mệnh đề độc lập bằng liên từ (and, but, so, yet) và mở rộng từng thành phần ở cả hai vế.",
+        formula: "[S1 + V1] + and/but/so + [S2 + V2] → Mở rộng S / V / Adv"
+      },
+
+"1": {
+        id: "1",
+        anchorId: "tier-1-lesson",
+        title: "1. CÂU ĐƠN → MỞ RỘNG (Chủ ngữ, Động từ, Trạng ngữ)",
+        badgeClass: "bg-blue-100 text-red-800 border-blue-200",
+        accentBorder: "border-l-blue-600",
+        summary:
+          "Câu đơn (Simple Sentence) chỉ có một mệnh đề chính (1 cụm S–V). Khi dịch sang tiếng Anh, hãy giữ khung S–V–O cốt lõi rồi mở rộng Chủ ngữ (bổ ngữ, tính từ, mệnh đề/cụm danh từ), Động từ (thì, trợ động từ, trạng từ tần suất/cách thức) và Trạng ngữ theo trật tự tự nhiên: Cách thức (Manner) → Nơi chốn (Place) → Thời gian (Time).",
+        formula: "S (được mở rộng) + V (đúng thì/trợ động từ) + O + Trạng ngữ Cách thức + Nơi chốn + Thời gian"
+      },
+      "2A": {
+        id: "2A",
+        anchorId: "tier-2-lesson",
+        title: "2. CÂU KÉP → MỞ RỘNG (Chủ ngữ, Động từ, Trạng ngữ)",
+        badgeClass: "bg-indigo-100 text-red-800 border-indigo-200",
+        accentBorder: "border-l-indigo-600",
+        summary:
+          "Câu kép (Compound Sentence) ghép hai mệnh đề độc lập có giá trị ngang nhau bằng liên từ kết hợp (FANBOYS: for, and, nor, but, or, yet, so) hoặc trạng từ liên kết (however, therefore, moreover...). Khi mở rộng từng vế với Chủ ngữ, Động từ và Trạng ngữ riêng, cần chú ý dấu phẩy và sự thống nhất thì giữa hai vế.",
+        formula: "[S1 + V1 + Adv1], + FANBOYS (and/but/so/yet...) + [S2 + V2 + Adv2]"
+      },
+        "2B": {
+        id: "2B",
+        anchorId: "tier-2b-lesson",
+        title: "2B. CÂU PHỨC (Complex Sentences: because, although, when, if, who, which)",
+        badgeClass: "bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200",
+        accentBorder: "border-l-fuchsia-600",
+        summary:
+          "Câu phức (Complex Sentence) gồm một mệnh đề chính (Independent Clause) và một hoặc nhiều mệnh đề phụ thuộc (Dependent Clause) nối với nhau bằng liên từ phụ thuộc (because, although, when, if) hoặc đại từ quan hệ (who, which). Lưu ý: Nếu mệnh đề phụ thuộc đứng đầu câu thì phải có dấu phẩy ngăn cách.",
+        formula: "Mệnh đề chính + because/although/when/if + Mệnh đề phụ  |  Danh từ + who/which + Mệnh đề quan hệ"
+      },
+
+       "3": {
+        id: "3",
+        anchorId: "tier-3-lesson",
+        title: "3. CÁC ĐOẠN VĂN",
+        badgeClass: "bg-emerald-100 text-red-800 border-white-200",
+        accentBorder: "border-l-emerald-600",
+        summary:
+          "Khi dịch đoạn văn tiếng Việt sang tiếng Anh, hãy tách ý từng câu nhưng giữ mạch liên kết xuyên suốt: câu chủ đề nêu ý chính, các câu triển khai dùng trạng ngữ thời gian/nguyên nhân/kết quả và từ nối (First, Then, As a result, In addition...) để văn phong tự nhiên, chặt chẽ.",
+        formula: "Câu chủ đề (Topic) → Triển khai S–V–Adv có từ nối → Câu kết / Hệ quả tự nhiên"
+      }
+    };
+
+    const LESSONS_DATA = [
+      // TIER 1 LESSONS
+            // =========================================================================
+      // BÀI HỌC NỀN TẢNG: 8 DẠNG CÂU ĐƠN & CÂU KÉP MỞ RỘNG TỪNG THÀNH PHẦN
+      // =========================================================================
+      // 1. Câu đơn cơ bản
+      {
+        tier: "01",
+        tag: "Dạng 1: Câu đơn cơ bản (S + V + O)",
+        viSentence: "Giáo viên dạy tiếng Anh.",
+        layers: [
+          { label: "Khung cốt lõi (S + V + O)", text: "Teachers (S) + teach (V) + English (O)." }
+        ],
+        enModel: "Teachers teach English.",
+        note: "Câu đơn cơ bản nhất chỉ gồm 1 Chủ ngữ, 1 Động từ chia theo thì phù hợp và 1 Tân ngữ."
+      },
+      // 2. Câu đơn mở rộng Chủ ngữ
+      {
+        tier: "01",
+        tag: "Dạng 2: Câu đơn mở rộng Chủ ngữ (Expanded S)",
+        viSentence: "Những giảng viên tận tâm tại trường đại học dạy tiếng Anh.",
+        layers: [
+          { label: "Cốt lõi", text: "Lecturers teach English." },
+          { label: "+ Mở rộng Chủ ngữ bằng tính từ & cụm giới từ", text: "Dedicated lecturers at the university (S mở rộng) + teach English." }
+        ],
+        enModel: "Dedicated lecturers at the university teach English.",
+        note: "Để mở rộng Chủ ngữ, hãy thêm tính từ mô tả phía trước danh từ chính và cụm giới từ chỉ nơi chốn/thuộc tính phía sau."
+      },
+      // 3. Câu đơn mở rộng Động từ
+      {
+        tier: "01",
+        tag: "Dạng 3: Câu đơn mở rộng Động từ (Expanded V)",
+        viSentence: "Giảng viên luôn kiên nhẫn giải thích và minh họa ngữ pháp tiếng Anh.",
+        layers: [
+          { label: "Cốt lõi", text: "Lecturers explain English grammar." },
+          { label: "+ Mở rộng Động từ (Trạng từ + Động từ song hành)", text: "Lecturers + always patiently explain and illustrate (V mở rộng) + English grammar." }
+        ],
+        enModel: "Lecturers always patiently explain and illustrate English grammar.",
+        note: "Mở rộng Động từ bằng trạng từ tần suất (always), trạng từ cách thức (patiently) và nối hai động từ cùng thì bằng 'and'."
+      },
+      // 4. Câu đơn mở rộng Trạng ngữ
+      {
+        tier: "01",
+        tag: "Dạng 4: Câu đơn mở rộng Trạng ngữ (Expanded Adv)",
+        viSentence: "Giảng viên dạy tiếng Anh một cách sinh động tại giảng đường vào mỗi sáng thứ Hai.",
+        layers: [
+          { label: "Cốt lõi", text: "Lecturers teach English." },
+          { label: "+ Mở rộng Trạng ngữ (Cách thức → Nơi chốn → Thời gian)", text: "Lecturers teach English + vividly (Cách thức) + in the lecture hall (Nơi chốn) + every Monday morning (Thời gian)." }
+        ],
+        enModel: "Lecturers teach English vividly in the lecture hall every Monday morning.",
+        note: "Luôn sắp xếp trạng ngữ tiếng Anh theo trật tự vàng: Cách thức (How) → Nơi chốn (Where) → Thời gian (When)."
+      },
+      // 5. Câu kép cơ bản
+      {
+        tier: "02",
+        tag: "Dạng 5: Câu kép cơ bản (S1 + V1, FANBOYS + S2 + V2)",
+        viSentence: "Trời nắng đẹp, và lũ trẻ chơi ngoài sân.",
+        layers: [
+          { label: "Vế 1 + Liên từ + Vế 2", text: "The weather is sunny (Vế 1), + and + the children play outside (Vế 2)." }
+        ],
+        enModel: "The weather is sunny, and the children play outside.",
+        note: "Hai mệnh đề độc lập có chủ ngữ riêng khi ghép thành câu kép cần có dấu phẩy trước liên từ (and, but, so, yet)."
+      },
+      // 6. Câu kép mở rộng Chủ ngữ
+      {
+        tier: "02",
+        tag: "Dạng 6: Câu kép mở rộng Chủ ngữ (Expanded S1 & S2)",
+        viSentence: "Thời tiết buổi sáng ở vùng biển rất trong lành, và những người dân địa phương thân thiện tập thể dục dọc bờ biển.",
+        layers: [
+          { label: "Mở rộng Chủ ngữ Vế 1", text: "The morning weather in the coastal town (S1 mở rộng) is very fresh," },
+          { label: "Mở rộng Chủ ngữ Vế 2", text: "and friendly local residents (S2 mở rộng) exercise along the beach." }
+        ],
+        enModel: "The morning weather in the coastal town is very fresh, and friendly local residents exercise along the beach.",
+        note: "Mỗi vế của câu kép có thể phát triển cụm danh từ làm Chủ ngữ dài và giàu hình ảnh mà vẫn giữ cấu trúc cân đối."
+      },
+      // 7. Câu kép mở rộng Động từ
+      {
+        tier: "02",
+        tag: "Dạng 7: Câu kép mở rộng Động từ (Expanded V1 & V2)",
+        viSentence: "Khách du lịch hào hứng chụp ảnh và thưởng thức hải sản, nhưng hướng dẫn viên vẫn liên tục nhắc nhở giờ khởi hành.",
+        layers: [
+          { label: "Mở rộng Động từ Vế 1", text: "Tourists excitedly took photos and enjoyed seafood (V1 mở rộng)," },
+          { label: "Mở rộng Động từ Vế 2", text: "but the tour guide still constantly reminded everyone (V2 mở rộng) of the departure time." }
+        ],
+        enModel: "Tourists excitedly took photos and enjoyed seafood, but the tour guide still constantly reminded everyone of the departure time.",
+        note: "Chú ý chia đồng nhất thì quá khứ đơn (took, enjoyed, reminded) ở cả hai cụm động từ mở rộng."
+      },
+      // 8. Câu kép mở rộng Trạng ngữ
+      {
+        tier: "02",
+        tag: "Dạng 8: Câu kép mở rộng Trạng ngữ (Expanded Adv1 & Adv2)",
+        viSentence: "Tối qua đội ngũ kỹ thuật đã kiểm tra máy chủ rất cẩn thận tại trung tâm dữ liệu, vì vậy hệ thống hoạt động ổn định suốt cả ngày hôm nay.",
+        layers: [
+          { label: "Mở rộng Trạng ngữ Vế 1", text: "Last night (Thời gian), the technical team checked the server very carefully (Cách thức) at the data center (Nơi chốn)," },
+          { label: "Mở rộng Trạng ngữ Vế 2", text: "so the system ran smoothly (Cách thức) all day today (Thời gian)." }
+        ],
+        enModel: "Last night, the technical team checked the server very carefully at the data center, so the system ran smoothly all day today.",
+        note: "Trạng ngữ thời gian (Last night) có thể đưa lên đầu câu kèm dấu phẩy để nhấn mạnh bối cảnh trước khi nêu hành động."
+      },
+
+       {
+        tier: "1",
+        tag: "Mở rộng Chủ ngữ & Trạng ngữ thời gian",
+        viSentence: "Một kỹ sư trẻ dày dạn kinh nghiệm đang kiểm tra hệ thống điện mặt trời trên mái nhà vào sáng sớm.",
+        layers: [
+          { label: "Cốt lõi (S + V + O)", text: "An engineer is checking the solar system." },
+          { label: "+ Mở rộng Chủ ngữ (S)", text: "A young, experienced engineer is checking the solar system." },
+          { label: "+ Mở rộng Động từ & Trạng ngữ (Adv)", text: "A young, experienced engineer is carefully checking the solar power system on the roof early in the morning." }
+        ],
+        enModel: "A young, experienced engineer is carefully checking the solar power system on the roof early in the morning.",
+        note: "Tính từ đứng trước danh từ (young, experienced); trạng từ chỉ cách thức (carefully) đứng trước trạng ngữ nơi chốn (on the roof) và trạng ngữ thời gian (early in the morning)."
+      },
+      {
+        tier: "1",
+        tag: "Mở rộng Động từ khuyết thiếu & Trạng ngữ mục đích",
+        viSentence: "Học sinh lớp mười hai thường ôn tập từ vựng tiếng Anh ở thư viện để chuẩn bị cho kỳ thi sắp tới.",
+        layers: [
+          { label: "Cốt lõi (S + V + O)", text: "Twelfth-grade students review English vocabulary." },
+          { label: "+ Mở rộng Động từ & Tần suất", text: "Twelfth-grade students usually review new English vocabulary." },
+          { label: "+ Mở rộng Nơi chốn & Mục đích", text: "Twelfth-grade students usually review new English vocabulary at the library to prepare for the upcoming exam." }
+        ],
+        enModel: "Twelfth-grade students usually review new English vocabulary at the library to prepare for the upcoming exam.",
+        note: "Trạng từ tần suất (usually) đứng trước động từ thường (review); cụm chỉ mục đích dùng 'to + V' (to prepare for...)."
+      },
+      {
+        tier: "1",
+        tag: "Mở rộng Cụm danh từ làm Chủ ngữ",
+        viSentence: "Chuyến tàu đêm chạy dọc bờ biển miền Trung mang lại khung cảnh bình minh tuyệt đẹp cho du khách.",
+        layers: [
+          { label: "Cốt lõi (S + V + O)", text: "The night train brings breathtaking sunrise views to travelers." },
+          { label: "+ Mở rộng Chủ ngữ bằng cụm phân từ", text: "The night train running along the central coast brings breathtaking sunrise views to travelers." }
+        ],
+        enModel: "The night train running along the central coast brings breathtaking sunrise views to travelers.",
+        note: "Cụm phân từ hiện tại 'running along the central coast' bổ nghĩa trực tiếp cho 'the night train' mà không cần câu phức rườm rà."
+      },
+
+      // TIER 2 LESSONS
+      {
+        tier: "2A",
+        tag: "Câu kép với 'but' & mở rộng trạng ngữ hai vế",
+        viSentence: "Trời đổ mưa lớn bất ngờ ở trung tâm thành phố, nhưng đội giao hàng vẫn giao đồ ăn đúng giờ cho khách.",
+        layers: [
+          { label: "Vế 1 (S1 + V1 + Adv1)", text: "Heavy rain suddenly poured down in the city center," },
+          { label: "Liên từ kết hợp", text: "but" },
+          { label: "Vế 2 (S2 + V2 + Adv2)", text: "the delivery team still delivered the food to customers on time." }
+        ],
+        enModel: "Heavy rain suddenly poured down in the city center, but the delivery team still delivered the food to customers on time.",
+        note: "Dùng dấu phẩy trước 'but' khi nối hai mệnh đề độc lập; mỗi vế đều có chủ ngữ và động từ chia thì rõ ràng."
+      },
+      {
+        tier: "2A",
+        tag: "Câu kép với 'so' & mở rộng động từ/trạng ngữ",
+        viSentence: "Cô ấy đã chuẩn bị bài thuyết trình rất kỹ lưỡng từ tuần trước, vì vậy cô ấy trả lời câu hỏi một cách tự tin.",
+        layers: [
+          { label: "Vế 1 (S1 + V1 + O + Adv)", text: "She had prepared the presentation very thoroughly since last week," },
+          { label: "Liên từ chỉ kết quả", text: "so" },
+          { label: "Vế 2 (S2 + V2 + O + Adv)", text: "she answered the questions confidently." }
+        ],
+        enModel: "She had prepared the presentation very thoroughly since last week, so she answered the questions confidently.",
+        note: "Vế nguyên nhân dùng quá khứ hoàn thành (had prepared) để nhấn mạnh hành động hoàn tất trước mốc quá khứ ở vế kết quả (answered)."
+      },
+      {
+        tier: "2A",
+        tag: "Câu kép với 'and' & mở rộng trạng ngữ chỉ cách thức/thời gian",
+        viSentence: "Anh trai tôi sửa chữa chiếc xe đạp cũ trong sân sau, và em gái tôi tưới nước cho luống rau xanh.",
+        layers: [
+          { label: "Vế 1", text: "My older brother fixed the old bicycle in the backyard," },
+          { label: "Vế 2", text: "and my younger sister watered the green vegetable bed." }
+        ],
+        enModel: "My older brother fixed the old bicycle in the backyard, and my younger sister watered the green vegetable bed.",
+        note: "Hai chủ ngữ khác nhau (my older brother / my younger sister) tạo thành câu kép chuẩn mực khi nối bằng ', and'."
+      },
+// TIER 2B LESSONS (COMPLEX SENTENCES)
+      {
+        tier: "2B",
+        tag: "Câu phức chỉ Nguyên nhân & Nhượng bộ (because / although)",
+        viSentence: "Mặc dù trời mưa tầm tã vào buổi sáng, cuộc thi chạy marathon vẫn diễn ra đúng lịch trình vì ban tổ chức đã chuẩn bị kỹ lưỡng.",
+        layers: [
+          { label: "Mệnh đề nhượng bộ (Although)", text: "Although it rained heavily in the morning," },
+          { label: "Mệnh đề chính (Main Clause)", text: "the marathon still took place on schedule" },
+          { label: "Mệnh đề nguyên nhân (Because)", text: "because the organizers had prepared thoroughly." }
+        ],
+        enModel: "Although it rained heavily in the morning, the marathon still took place on schedule because the organizers had prepared thoroughly.",
+        note: "Không bao giờ dùng 'but' cùng với 'although' trong cùng một câu tiếng Anh. Khi 'Although' đứng đầu câu, nhớ đặt dấu phẩy cuối mệnh đề phụ."
+      },
+      {
+        tier: "2B",
+        tag: "Câu phức với Mệnh đề quan hệ (who / which)",
+        viSentence: "Vị giảng viên người mà đã hướng dẫn đồ án của chúng tôi vừa nhận được giải thưởng nghiên cứu xuất sắc.",
+        layers: [
+          { label: "Chủ ngữ chính + Mệnh đề quan hệ (who)", text: "The lecturer who supervised our thesis" },
+          { label: "Vị ngữ chính hoàn chỉnh", text: "has just received an outstanding research award." }
+        ],
+        enModel: "The lecturer who supervised our thesis has just received an outstanding research award.",
+        note: "Dùng 'who' thay thế cho danh từ chỉ người (the lecturer) và 'which' thay thế cho danh từ chỉ vật/sự việc."
+      },
+      {
+        tier: "2B",
+        tag: "Câu phức chỉ Thời gian & Điều kiện (when / if)",
+        viSentence: "Nếu bạn luyện tập giao tiếp mỗi ngày, bạn sẽ phản xạ tự nhiên hơn khi trò chuyện với người nước ngoài.",
+        layers: [
+          { label: "Mệnh đề điều kiện (If)", text: "If you practice speaking every day," },
+          { label: "Mệnh đề chính + Mệnh đề thời gian (when)", text: "you will respond more naturally when you talk with foreigners." }
+        ],
+        enModel: "If you practice speaking every day, you will respond more naturally when you talk with foreigners.",
+        note: "Trong mệnh đề điều kiện loại 1 (If) và mệnh đề thời gian (when) nói về tương lai, động từ luôn chia ở thì Hiện tại đơn."
+      },
+
+      // TIER 3 LESSONS
+      {
+        tier: "3",
+        tag: "Đoạn văn kể thói quen & học ngoại ngữ",
+        viSentence: "Mỗi buổi sáng, Minh thức dậy lúc sáu giờ và chạy bộ quanh công viên gần nhà để giữ sức khỏe. Sau đó, cậu dành ba mươi phút nghe podcast tiếng Anh trước khi đến văn phòng. Nhờ duy trì thói quen này mỗi ngày, khả năng nghe hiểu của cậu tiến bộ rõ rệt.",
+        layers: [
+          { label: "Câu 1 (Thói quen sáng + mục đích)", text: "Every morning, Minh wakes up at six and jogs around the park near his house to stay healthy." },
+          { label: "Câu 2 (Trình tự thời gian)", text: "After that, he spends thirty minutes listening to English podcasts before going to the office." },
+          { label: "Câu 3 (Kết quả nhờ trạng ngữ nguyên nhân)", text: "Thanks to keeping this habit every day, his listening comprehension has improved noticeably." }
+        ],
+        enModel: "Every morning, Minh wakes up at six and jogs around the park near his house to stay healthy. After that, he spends thirty minutes listening to English podcasts before going to the office. Thanks to keeping this habit every day, his listening comprehension has improved noticeably.",
+        note: "Các từ chuyển ý 'Every morning', 'After that', 'Thanks to...' giúp đoạn văn tiếng Anh liền mạch và tự nhiên."
+      },
+      {
+        tier: "3",
+        tag: "Đoạn văn miêu tả trải nghiệm & kết quả",
+        viSentence: "Cuối tuần qua, gia đình chúng tôi đi dã ngoại ở vùng đồi xanh mát cách thành phố khoảng bốn mươi cây số. Chúng tôi mang theo trái cây tươi, bánh mì và cùng nhau chụp nhiều ảnh kỷ niệm. Dù chiều muộn có chút gió lạnh, ai cũng cảm thấy thư giãn sau cả tuần làm việc bận rộn.",
+        layers: [
+          { label: "Câu 1 (Thời gian + địa điểm + khoảng cách)", text: "Last weekend, our family went on a picnic in the cool green hills about forty kilometers from the city." },
+          { label: "Câu 2 (Hoạt động mở rộng tân ngữ)", text: "We brought fresh fruit and bread, and we took many memorable photos together." },
+          { label: "Câu 3 (Tương phản nhẹ + cảm xúc)", text: "Although there was a slight chilly breeze in the late afternoon, everyone felt relaxed after a busy workweek." }
+        ],
+        enModel: "Last weekend, our family went on a picnic in the cool green hills about forty kilometers from the city. We brought fresh fruit and bread, and we took many memorable photos together. Although there was a slight chilly breeze in the late afternoon, everyone felt relaxed after a busy workweek.",
+        note: "Chú ý cách diễn đạt 'went on a picnic' và 'busy workweek' tự nhiên trong tiếng Anh."
+      }
+    ];
+
+    const EXERCISES_DATA = [
+      // TIER 1: 7 ITEMS (Simple sentences -> Expanded S, V, Adv)
+           // =========================================================================
+      // 8 BÀI TẬP NỀN TẢNG ĐẦU TIÊN (CÂU ĐƠN & CÂU KÉP MỞ RỘNG TỪNG THÀNH PHẦN)
+      // =========================================================================
+      // 1. Câu đơn cơ bản
+      {
+        id: "base-1",
+        tier: "01",
+        focus: "1. Câu đơn cơ bản (S + V + O)",
+        vi: "Sinh viên đọc sách tiếng Anh.",
+        hints: {
+          subject: "Students",
+          verb: "read",
+          adverbial: "(Chưa cần trạng ngữ mở rộng — giữ khung S + V + O gọn gàng)"
+        },
+        vocab: ["students (sinh viên)", "read (đọc)", "English books (sách tiếng Anh)"],
+        modelEn: "Students read English books.",
+        acceptedAlternatives: [
+          "The students read English books."
+        ],
+        keywords: ["students", "read", "english", "books"]
+      },
+      // 2. Câu đơn mở rộng Chủ ngữ
+      {
+        id: "base-2",
+        tier: "01",
+        focus: "2. Câu đơn mở rộng Chủ ngữ (Expanded Subject)",
+        vi: "Những sinh viên năm nhất chăm chỉ ở trường đại học đọc sách tiếng Anh.",
+        hints: {
+          subject: "Hardworking first-year students at the university",
+          verb: "read",
+          adverbial: "(Tập trung mở rộng cụm danh từ làm Chủ ngữ)"
+        },
+        vocab: ["hardworking (chăm chỉ)", "first-year students / freshmen (sinh viên năm nhất)", "at the university (ở trường đại học)"],
+        modelEn: "Hardworking first-year students at the university read English books.",
+        acceptedAlternatives: [
+          "The hardworking freshmen at the university read English books.",
+          "Hardworking freshmen at the university read English books."
+        ],
+        keywords: ["hardworking", "first-year", "freshmen", "students", "university", "read", "english", "books"]
+      },
+      // 3. Câu đơn mở rộng Động từ
+      {
+        id: "base-3",
+        tier: "01",
+        focus: "3. Câu đơn mở rộng Động từ (Expanded Verb)",
+        vi: "Sinh viên thường xuyên luyện đọc và phân tích sách tiếng Anh.",
+        hints: {
+          subject: "Students",
+          verb: "regularly practice reading and analyzing",
+          adverbial: "(Mở rộng động từ với trạng từ tần suất & động từ song hành)"
+        },
+        vocab: ["regularly / often (thường xuyên)", "practice reading (luyện đọc)", "analyze (phân tích)"],
+        modelEn: "Students regularly practice reading and analyzing English books.",
+        acceptedAlternatives: [
+          "Students often practice reading and analyzing English books."
+        ],
+        keywords: ["students", "regularly", "often", "practice", "reading", "analyzing", "english", "books"]
+      },
+      // 4. Câu đơn mở rộng Trạng ngữ
+      {
+        id: "base-4",
+        tier: "01",
+        focus: "4. Câu đơn mở rộng Trạng ngữ (Expanded Adverbial: Cách thức + Nơi chốn + Thời gian)",
+        vi: "Sinh viên đọc sách tiếng Anh một cách chăm chú trong thư viện yên tĩnh vào mỗi buổi sáng.",
+        hints: {
+          subject: "Students",
+          verb: "read English books",
+          adverbial: "attentively (cách thức) + in the quiet library (nơi chốn) + every morning (thời gian)"
+        },
+        vocab: ["attentively / carefully (một cách chăm chú)", "quiet library (thư viện yên tĩnh)", "every morning (vào mỗi buổi sáng)"],
+        modelEn: "Students read English books attentively in the quiet library every morning.",
+        acceptedAlternatives: [
+          "Students read English books carefully in the quiet library every morning."
+        ],
+        keywords: ["students", "read", "english", "books", "attentively", "carefully", "quiet", "library", "every", "morning"]
+      },
+      // 5. Câu kép cơ bản
+      {
+        id: "base-5",
+        tier: "02",
+        focus: "5. Câu kép cơ bản (S1 + V1, and/but/so + S2 + V2)",
+        vi: "Trời bắt đầu mưa, vì vậy chúng tôi ở trong nhà.",
+        hints: {
+          subject: "Vế 1: It / Vế 2: we",
+          verb: "Vế 1: started raining / Vế 2: stayed indoors / stayed at home",
+          adverbial: "(Dùng dấu phẩy + liên từ 'so' nối hai mệnh đề độc lập)"
+        },
+        vocab: ["start raining (bắt đầu mưa)", "so (vì vậy)", "stay indoors / stay inside (ở trong nhà)"],
+        modelEn: "It started raining, so we stayed indoors.",
+        acceptedAlternatives: [
+          "It started to rain, so we stayed inside.",
+          "It began raining, so we stayed at home."
+        ],
+        keywords: ["started", "began", "raining", "rain", "so", "stayed", "indoors", "inside", "home"]
+      },
+      // 6. Câu kép mở rộng Chủ ngữ
+      {
+        id: "base-6",
+        tier: "02",
+        focus: "6. Câu kép mở rộng Chủ ngữ (Expanded Subjects in Both Clauses)",
+        vi: "Những đám mây đen nặng trĩu kéo đến bầu trời, vì vậy toàn bộ du khách trên bãi biển nhanh chóng trở về khách sạn.",
+        hints: {
+          subject: "Vế 1: Heavy dark clouds / Vế 2: all the tourists on the beach",
+          verb: "Vế 1: covered the sky / Vế 2: quickly returned to the hotel",
+          adverbial: "(Mở rộng cụm danh từ làm Chủ ngữ ở cả hai vế)"
+        },
+        vocab: ["heavy dark clouds (những đám mây đen nặng trĩu)", "cover the sky (kéo đến / bao phủ bầu trời)", "tourists on the beach (du khách trên bãi biển)", "return to the hotel (trở về khách sạn)"],
+        modelEn: "Heavy dark clouds covered the sky, so all the tourists on the beach quickly returned to the hotel.",
+        acceptedAlternatives: [
+          "Heavy dark clouds filled the sky, so all tourists on the beach quickly went back to the hotel."
+        ],
+        keywords: ["heavy", "dark", "clouds", "sky", "so", "tourists", "beach", "quickly", "returned", "hotel"]
+      },
+      // 7. Câu kép mở rộng Động từ
+      {
+        id: "base-7",
+        tier: "02",
+        focus: "7. Câu kép mở rộng Động từ (Expanded Verbs in Both Clauses)",
+        vi: "Giảng viên giải thích ngữ pháp rất rõ ràng, và sinh viên tích cực ghi chép bài giảng.",
+        hints: {
+          subject: "Vế 1: The lecturer / Vế 2: the students",
+          verb: "Vế 1: explained the grammar very clearly / Vế 2: actively took notes on the lecture",
+          adverbial: "(Mở rộng cụm động từ với trạng từ bổ nghĩa hành động)"
+        },
+        vocab: ["lecturer (giảng viên)", "explain clearly (giải thích rõ ràng)", "actively take notes (tích cực ghi chép)", "lecture (bài giảng)"],
+        modelEn: "The lecturer explained the grammar very clearly, and the students actively took notes on the lecture.",
+        acceptedAlternatives: [
+          "The lecturer explained the grammar clearly, and students actively took lecture notes."
+        ],
+        keywords: ["lecturer", "explained", "grammar", "clearly", "and", "students", "actively", "took", "notes", "lecture"]
+      },
+      // 8. Câu kép mở rộng Trạng ngữ
+      {
+        id: "base-8",
+        tier: "02",
+        focus: "8. Câu kép mở rộng Trạng ngữ (Expanded Adverbials in Both Clauses)",
+        vi: "Hôm qua anh ấy làm việc chăm chỉ tại văn phòng đến tận tối muộn, nhưng sáng nay anh ấy vẫn thức dậy đúng giờ.",
+        hints: {
+          subject: "Vế 1: He / Vế 2: he",
+          verb: "Vế 1: worked hard / Vế 2: still woke up",
+          adverbial: "Vế 1: yesterday + at the office + until late at night / Vế 2: this morning + on time"
+        },
+        vocab: ["work hard (làm việc chăm chỉ)", "until late at night (đến tận tối muộn)", "wake up on time (thức dậy đúng giờ)"],
+        modelEn: "Yesterday he worked hard at the office until late at night, but this morning he still woke up on time.",
+        acceptedAlternatives: [
+          "He worked hard at the office until late at night yesterday, but he still woke up on time this morning."
+        ],
+        keywords: ["yesterday", "worked", "hard", "office", "late", "night", "but", "morning", "still", "woke", "on", "time"]
+      },
+
+        {
+        id: "t1-1",
+        tier: "1",
+        focus: "Mở rộng Chủ ngữ (tính từ) + Động từ + Trạng ngữ thời gian/nơi chốn",
+        vi: "Cô giáo tiếng Anh nhiệt tình đang hướng dẫn học sinh luyện nói trong lớp học vào buổi sáng.",
+        hints: {
+          subject: "The enthusiastic English teacher",
+          verb: "is guiding / helping students practice speaking",
+          adverbial: "in the classroom in the morning"
+        },
+        vocab: ["enthusiastic (nhiệt tình)", "guide / help (hướng dẫn)", "practice speaking (luyện nói)", "in the morning (vào buổi sáng)"],
+        modelEn: "The enthusiastic English teacher is helping students practice speaking in the classroom in the morning.",
+        acceptedAlternatives: [
+          "The enthusiastic English teacher is guiding students to practice speaking in the classroom in the morning.",
+          "The enthusiastic English teacher is helping the students practice speaking in the classroom in the morning."
+        ],
+        keywords: ["enthusiastic", "english", "teacher", "helping", "guiding", "students", "practice", "speaking", "classroom", "morning"]
+      },
+      {
+        id: "t1-2",
+        tier: "1",
+        focus: "Mở rộng Động từ (trạng từ tần suất) + Trạng ngữ nơi chốn/mục đích",
+        vi: "Người nông dân chăm chỉ thường tưới rau vào sáng sớm để cây trồng phát triển tốt.",
+        hints: {
+          subject: "The hardworking farmer",
+          verb: "usually waters the vegetables",
+          adverbial: "early in the morning + to help the crops grow well"
+        },
+        vocab: ["hardworking (chăm chỉ)", "farmer (nông dân)", "water (tưới nước)", "crops / plants (cây trồng)", "grow well (phát triển tốt)"],
+        modelEn: "The hardworking farmer usually waters the vegetables early in the morning so the crops grow well.",
+        acceptedAlternatives: [
+          "The hardworking farmer usually waters the vegetables early in the morning to help the crops grow well.",
+          "Hardworking farmers usually water the vegetables early in the morning to help the crops grow well."
+        ],
+        keywords: ["hardworking", "farmer", "usually", "waters", "water", "vegetables", "early", "morning", "crops", "grow", "well"]
+      },
+      {
+        id: "t1-3",
+        tier: "1",
+        focus: "Mở rộng Chủ ngữ bằng cụm giới từ + Trạng ngữ cách thức/thời gian",
+        vi: "Những chiếc lá vàng rụng khẽ trên con đường lát đá vào mùa thu.",
+        hints: {
+          subject: "The yellow fallen leaves",
+          verb: "fall gently / drift softly",
+          adverbial: "on the stone path in autumn / in the fall"
+        },
+        vocab: ["fallen leaves (lá rụng)", "gently / softly (khẽ, nhẹ nhàng)", "stone path / cobblestone road (đường lát đá)", "autumn / fall (mùa thu)"],
+        modelEn: "The yellow fallen leaves fall gently on the stone path in autumn.",
+        acceptedAlternatives: [
+          "The yellow fallen leaves drift softly along the stone path in autumn.",
+          "Yellow leaves fall gently on the stone path in the fall."
+        ],
+        keywords: ["yellow", "leaves", "fall", "gently", "softly", "stone", "path", "road", "autumn", "fall"]
+      },
+      {
+        id: "t1-4",
+        tier: "1",
+        focus: "Mở rộng Động từ (thì hiện tại hoàn thành) + Trạng ngữ chỉ thời gian/mức độ",
+        vi: "Đội ngũ thiết kế trẻ đã hoàn thành bản kế hoạch chi tiết trước hạn chót hai ngày.",
+        hints: {
+          subject: "The young design team",
+          verb: "has completed / has finished the detailed plan",
+          adverbial: "two days before the deadline"
+        },
+        vocab: ["design team (đội ngũ thiết kế)", "complete / finish (hoàn thành)", "detailed plan (bản kế hoạch chi tiết)", "deadline (hạn chót)"],
+        modelEn: "The young design team has completed the detailed plan two days before the deadline.",
+        acceptedAlternatives: [
+          "The young design team has finished the detailed plan two days before the deadline.",
+          "The young design team completed the detailed plan two days ahead of the deadline."
+        ],
+        keywords: ["young", "design", "team", "completed", "finished", "detailed", "plan", "two", "days", "before", "deadline"]
+      },
+      {
+        id: "t1-5",
+        tier: "1",
+        focus: "Mở rộng Chủ ngữ + Trạng ngữ nơi chốn + Trạng ngữ cách thức",
+        vi: "Một quán cà phê nhỏ xinh nằm ở góc phố yên tĩnh phục vụ đồ uống rất chu đáo.",
+        hints: {
+          subject: "A small, cozy coffee shop on the quiet street corner",
+          verb: "serves drinks",
+          adverbial: "very attentively / thoughtfully"
+        },
+        vocab: ["cozy / cute (nhỏ xinh, ấm cúng)", "street corner (góc phố)", "quiet (yên tĩnh)", "serve drinks (phục vụ đồ uống)", "attentively / thoughtfully (chu đáo)"],
+        modelEn: "A small, cozy coffee shop on the quiet street corner serves drinks very attentively.",
+        acceptedAlternatives: [
+          "A small, lovely cafe on the quiet street corner serves drinks very thoughtfully.",
+          "A small cozy coffee shop on the quiet corner serves drinks very attentively."
+        ],
+        keywords: ["small", "cozy", "coffee", "shop", "cafe", "quiet", "corner", "serves", "drinks", "attentively", "thoughtfully"]
+      },
+      {
+        id: "t1-6",
+        tier: "1",
+        focus: "Mở rộng Động từ khuyết thiếu + Trạng ngữ cách thức/nơi chốn",
+        vi: "Bạn nên đọc kỹ hướng dẫn sử dụng trước khi khởi động thiết bị mới trong phòng thí nghiệm.",
+        hints: {
+          subject: "You",
+          verb: "should read the user manual carefully",
+          adverbial: "before starting the new equipment in the lab"
+        },
+        vocab: ["user manual / instructions (hướng dẫn sử dụng)", "carefully (kỹ lưỡng)", "start / turn on (khởi động)", "equipment / device (thiết bị)", "laboratory / lab (phòng thí nghiệm)"],
+        modelEn: "You should read the user manual carefully before starting the new equipment in the lab.",
+        acceptedAlternatives: [
+          "You should read the instructions carefully before starting the new device in the lab.",
+          "You should read the user manual carefully before turning on the new equipment in the laboratory."
+        ],
+        keywords: ["should", "read", "manual", "instructions", "carefully", "before", "starting", "equipment", "device", "lab", "laboratory"]
+      },
+      {
+        id: "t1-7",
+        tier: "1",
+        focus: "Mở rộng Chủ ngữ danh động từ (Gerund) + Trạng ngữ tần suất/nơi chốn",
+        vi: "Đi bộ nhanh mỗi buổi chiều quanh hồ giúp nhiều người giải tỏa căng thẳng hiệu quả.",
+        hints: {
+          subject: "Brisk walking every afternoon around the lake",
+          verb: "helps many people relieve stress",
+          adverbial: "effectively"
+        },
+        vocab: ["brisk walking (đi bộ nhanh)", "around the lake (quanh hồ)", "relieve stress (giải tỏa căng thẳng)", "effectively (hiệu quả)"],
+        modelEn: "Brisk walking around the lake every afternoon helps many people relieve stress effectively.",
+        acceptedAlternatives: [
+          "Walking briskly around the lake every afternoon helps many people relieve stress effectively.",
+          "Brisk walking every afternoon around the lake helps many people reduce stress effectively."
+        ],
+        keywords: ["walking", "brisk", "briskly", "around", "lake", "afternoon", "helps", "people", "relieve", "reduce", "stress", "effectively"]
+      },
+
+      // TIER 2: 7 ITEMS (Compound sentences -> Expanded S, V, Adv)
+      {
+        id: "t2a-1",
+        tier: "2A",
+        focus: "Câu kép với 'but' + Mở rộng trạng ngữ ở cả hai vế",
+        vi: "Buổi sáng hôm nay trời se lạnh ở vùng cao, nhưng các vận động viên vẫn tập luyện hăng say trên sân.",
+        hints: {
+          subject: "Vế 1: The morning weather in the highlands / Vế 2: the athletes",
+          verb: "Vế 1: is chilly / cool / Vế 2: are still training / practicing enthusiastically",
+          adverbial: "Vế 1: this morning in the highlands / Vế 2: on the field"
+        },
+        vocab: ["chilly / cool (se lạnh)", "highlands (vùng cao)", "athletes (vận động viên)", "train / practice (tập luyện)", "enthusiastically (hăng say)"],
+        modelEn: "It is chilly in the highlands this morning, but the athletes are still training enthusiastically on the field.",
+        acceptedAlternatives: [
+          "The morning is chilly in the highlands, but the athletes are still practicing enthusiastically on the field.",
+          "It is cool in the highlands this morning, but the athletes still train enthusiastically on the field."
+        ],
+        keywords: ["chilly", "cool", "highlands", "morning", "but", "athletes", "still", "training", "practicing", "enthusiastically", "field"]
+      },
+      {
+        id: "t2a-2",
+        tier: "2A",
+        focus: "Câu kép với 'so' + Mở rộng tân ngữ và trạng ngữ",
+        vi: "Chúng tôi đặt vé tàu sớm từ tháng trước, vì vậy cả gia đình có chỗ ngồi thoải mái bên cửa sổ.",
+        hints: {
+          subject: "Vế 1: We / Vế 2: the whole family",
+          verb: "Vế 1: booked train tickets early / Vế 2: got / had comfortable seats",
+          adverbial: "Vế 1: since last month / Vế 2: by the window"
+        },
+        vocab: ["book tickets (đặt vé)", "early (sớm)", "last month (tháng trước)", "comfortable seats (chỗ ngồi thoải mái)", "by the window (bên cửa sổ)"],
+        modelEn: "We booked train tickets early last month, so the whole family got comfortable seats by the window.",
+        acceptedAlternatives: [
+          "We booked our train tickets early last month, so the whole family had comfortable seats by the window.",
+          "We booked train tickets early last month, so our whole family got comfortable window seats."
+        ],
+        keywords: ["booked", "train", "tickets", "early", "last", "month", "so", "family", "comfortable", "seats", "window"]
+      },
+      {
+        id: "t2a-3",
+        tier: "2A",
+        focus: "Câu kép với 'and' + Mở rộng động từ và trạng ngữ chỉ cách thức/thời gian",
+        vi: "Lan ghi chép cẩn thận các ý chính trong cuộc họp, và Nam tổng hợp báo cáo gửi cho nhóm trước tối nay.",
+        hints: {
+          subject: "Vế 1: Lan / Vế 2: Nam",
+          verb: "Vế 1: took careful notes / Vế 2: summarized the report and sent it to the team",
+          adverbial: "Vế 1: during the meeting / Vế 2: before tonight"
+        },
+        vocab: ["take notes (ghi chép)", "carefully (cẩn thận)", "meeting (cuộc họp)", "summarize the report (tổng hợp báo cáo)", "before tonight (trước tối nay)"],
+        modelEn: "Lan took careful notes during the meeting, and Nam summarized the report to send to the team before tonight.",
+        acceptedAlternatives: [
+          "Lan carefully took notes in the meeting, and Nam summarized the report and sent it to the team before tonight.",
+          "Lan took careful notes during the meeting, and Nam summarized the report for the team before tonight."
+        ],
+        keywords: ["lan", "took", "notes", "carefully", "meeting", "and", "nam", "summarized", "report", "team", "before", "tonight"]
+      },
+      {
+        id: "t2a-4",
+        tier: "2A",
+        focus: "Câu kép với 'yet' + Mở rộng chủ ngữ và trạng ngữ thời gian/nơi chốn",
+        vi: "Cửa hàng sách nhỏ ở cuối ngõ khá yên tĩnh, nhưng luôn thu hút nhiều độc giả trẻ vào cuối tuần.",
+        hints: {
+          subject: "Vế 1: The small bookstore at the end of the alley / Vế 2: it",
+          verb: "Vế 1: is quite quiet / Vế 2: still attracts many young readers",
+          adverbial: "Vế 2: on weekends"
+        },
+        vocab: ["bookstore (cửa hàng sách)", "end of the alley (cuối ngõ)", "quiet (yên tĩnh)", "attract (thu hút)", "young readers (độc giả trẻ)", "on weekends (vào cuối tuần)"],
+        modelEn: "The small bookstore at the end of the alley is quite quiet, yet it still attracts many young readers on weekends.",
+        acceptedAlternatives: [
+          "The small bookstore at the end of the alley is quite quiet, but it still attracts many young readers on weekends.",
+          "The little bookshop at the end of the lane is quite quiet, yet it attracts many young readers on weekends."
+        ],
+        keywords: ["small", "bookstore", "bookshop", "end", "alley", "lane", "quiet", "yet", "but", "attracts", "young", "readers", "weekends"]
+      },
+      {
+        id: "t2a-5",
+        tier: "2A",
+        focus: "Câu kép với 'or' + Mở rộng động từ khuyết thiếu và trạng ngữ nơi chốn",
+        vi: "Bạn có thể làm việc tại nhà hôm nay một cách tập trung, hoặc đến văn phòng để trao đổi trực tiếp với đồng nghiệp.",
+        hints: {
+          subject: "Vế 1: You / Vế 2: (you)",
+          verb: "Vế 1: can work in a focused way / Vế 2: go to the office to discuss directly",
+          adverbial: "Vế 1: at home today / Vế 2: with colleagues"
+        },
+        vocab: ["work from home (làm việc tại nhà)", "focused / focus (tập trung)", "discuss directly (trao đổi trực tiếp)", "colleagues (đồng nghiệp)"],
+        modelEn: "You can work from home with strong focus today, or go to the office to discuss directly with colleagues.",
+        acceptedAlternatives: [
+          "You can work from home in a focused way today, or go to the office to discuss directly with your colleagues.",
+          "You can work at home today with focus, or come to the office to discuss directly with colleagues."
+        ],
+        keywords: ["can", "work", "home", "today", "focus", "focused", "or", "office", "discuss", "directly", "colleagues"]
+      },
+      {
+        id: "t2a-6",
+        tier: "2A",
+        focus: "Câu kép với 'so' + Mở rộng chủ ngữ và trạng ngữ chỉ tần suất/mức độ",
+        vi: "Hệ thống giao thông công cộng ngày càng thuận tiện hơn ở thành phố, vì vậy nhiều người dân giảm dùng xe cá nhân.",
+        hints: {
+          subject: "Vế 1: The public transport system / Vế 2: many local residents",
+          verb: "Vế 1: is becoming increasingly convenient / Vế 2: are reducing their use of private vehicles",
+          adverbial: "Vế 1: in the city"
+        },
+        vocab: ["public transport system (hệ thống giao thông công cộng)", "increasingly convenient (ngày càng thuận tiện)", "residents (người dân)", "reduce / use less (giảm dùng)", "private vehicles (xe cá nhân)"],
+        modelEn: "The public transport system is becoming increasingly convenient in the city, so many residents use private vehicles less often.",
+        acceptedAlternatives: [
+          "The public transportation system is becoming more convenient in the city, so many residents reduce using private vehicles.",
+          "Public transport is becoming increasingly convenient in the city, so many people use private vehicles less."
+        ],
+        keywords: ["public", "transport", "transportation", "becoming", "convenient", "city", "so", "residents", "people", "private", "vehicles", "less"]
+      },
+      {
+        id: "t2a-7",
+        tier: "2A",
+        focus: "Câu kép với 'but' + Mở rộng động từ quá khứ và trạng ngữ chỉ thời gian/mục đích",
+        vi: "Anh ấy đã thức khuya hoàn thành bản thuyết trình cho khách hàng, nhưng vẫn dậy sớm để kiểm tra lại số liệu.",
+        hints: {
+          subject: "Vế 1: He / Vế 2: he",
+          verb: "Vế 1: stayed up late to finish the presentation / Vế 2: still woke up early to double-check the figures",
+          adverbial: "Vế 1: for the client / Vế 2: in the morning"
+        },
+        vocab: ["stay up late (thức khuya)", "presentation (bản thuyết trình)", "client (khách hàng)", "wake up early (dậy sớm)", "double-check figures / data (kiểm tra lại số liệu)"],
+        modelEn: "He stayed up late to finish the presentation for the client, but he still woke up early to double-check the figures.",
+        acceptedAlternatives: [
+          "He stayed up late finishing the presentation for the client, but he still got up early to double-check the figures.",
+          "He stayed up late to finish the client presentation, yet he still woke up early to double-check the data."
+        ],
+        keywords: ["stayed", "late", "finish", "presentation", "client", "but", "yet", "still", "woke", "got", "early", "double-check", "figures", "data"]
+      },
+      // =========================================================================
+      // TẦNG 2B: 10 BÀI TẬP CÂU PHỨC (BECAUSE, ALTHOUGH, WHEN, IF, WHO, WHICH)
+      // =========================================================================
+      {
+        id: "t2b-1",
+        tier: "2B",
+        focus: "Câu phức chỉ Nguyên nhân (because)",
+        vi: "Chúng tôi quyết định hoãn chuyến dã ngoại ngoài trời vì dự báo thời tiết báo sẽ có giông bão.",
+        hints: {
+          subject: "We / the weather forecast",
+          verb: "decided to postpone the outdoor picnic / predicted a thunderstorm",
+          adverbial: "because + mệnh đề chỉ nguyên nhân"
+        },
+        vocab: ["postpone / put off (hoãn lại)", "outdoor picnic (chuyến dã ngoại ngoài trời)", "weather forecast (dự báo thời tiết)", "thunderstorm (giông bão)"],
+        modelEn: "We decided to postpone the outdoor picnic because the weather forecast predicted a thunderstorm.",
+        acceptedAlternatives: [
+          "We decided to put off the outdoor picnic because the weather forecast predicted a storm."
+        ],
+        keywords: ["decided", "postpone", "put", "off", "outdoor", "picnic", "because", "weather", "forecast", "predicted", "thunderstorm", "storm"]
+      },
+      {
+        id: "t2b-2",
+        tier: "2B",
+        focus: "Câu phức chỉ Nhượng bộ (Although)",
+        vi: "Mặc dù công việc giảng dạy rất bận rộn, cô ấy vẫn dành thời gian đọc sách mỗi tối.",
+        hints: {
+          subject: "Although her teaching job / she",
+          verb: "is very busy / still spends time reading books",
+          adverbial: "every evening (Nhớ dấu phẩy sau mệnh đề Although)"
+        },
+        vocab: ["although (mặc dù)", "teaching job (công việc giảng dạy)", "spend time + V-ing (dành thời gian làm gì)"],
+        modelEn: "Although her teaching job is very busy, she still spends time reading books every evening.",
+        acceptedAlternatives: [
+          "Although her teaching work is very busy, she still makes time to read books every evening."
+        ],
+        keywords: ["although", "teaching", "job", "work", "busy", "she", "still", "spends", "reading", "books", "every", "evening"]
+      },
+      {
+        id: "t2b-3",
+        tier: "2B",
+        focus: "Câu phức chỉ Điều kiện loại 1 (If)",
+        vi: "Nếu bạn đặt vé máy bay trước hai tháng, bạn sẽ tiết kiệm được rất nhiều chi phí đi lại.",
+        hints: {
+          subject: "If you / you",
+          verb: "book flight tickets two months in advance / will save a lot of travel expenses",
+          adverbial: "two months in advance / early"
+        },
+        vocab: ["in advance (trước)", "save money / travel expenses (tiết kiệm chi phí đi lại)"],
+        modelEn: "If you book flight tickets two months in advance, you will save a lot of travel expenses.",
+        acceptedAlternatives: [
+          "If you book your plane tickets two months early, you will save a lot of travel costs."
+        ],
+        keywords: ["if", "book", "flight", "plane", "tickets", "two", "months", "advance", "early", "will", "save", "travel", "expenses", "costs"]
+      },
+      {
+        id: "t2b-4",
+        tier: "2B",
+        focus: "Câu phức chỉ Thời gian (when)",
+        vi: "Khi mặt trời mọc trên bãi biển Tuy Hòa, khung cảnh thiên nhiên trông thật rực rỡ và yên bình.",
+        hints: {
+          subject: "When the sun / the natural scenery",
+          verb: "rises over Tuy Hoa beach / looks truly vibrant and peaceful",
+          adverbial: "over Tuy Hoa beach"
+        },
+        vocab: ["sunrise / the sun rises (mặt trời mọc)", "natural scenery (khung cảnh thiên nhiên)", "vibrant (rực rỡ)", "peaceful (yên bình)"],
+        modelEn: "When the sun rises over Tuy Hoa beach, the natural scenery looks truly vibrant and peaceful.",
+        acceptedAlternatives: [
+          "When the sun rises over Tuy Hoa beach, the scenery looks very vibrant and peaceful."
+        ],
+        keywords: ["when", "sun", "rises", "tuy", "hoa", "beach", "natural", "scenery", "looks", "vibrant", "peaceful"]
+      },
+      {
+        id: "t2b-5",
+        tier: "2B",
+        focus: "Câu phức Mệnh đề quan hệ chỉ người (who)",
+        vi: "Người hướng dẫn viên du lịch đã dẫn đoàn chúng tôi tham quan phố cổ nói tiếng Anh rất lưu loát.",
+        hints: {
+          subject: "The tour guide who showed our group around the ancient town",
+          verb: "speaks English very fluently",
+          adverbial: "very fluently"
+        },
+        vocab: ["tour guide (hướng dẫn viên du lịch)", "show someone around (dẫn ai đi tham quan)", "ancient town (phố cổ)", "fluently (lưu loát)"],
+        modelEn: "The tour guide who showed our group around the ancient town speaks English very fluently.",
+        acceptedAlternatives: [
+          "The tour guide who guided our group around the old town speaks English very fluently."
+        ],
+        keywords: ["tour", "guide", "who", "showed", "guided", "group", "around", "ancient", "old", "town", "speaks", "english", "fluently"]
+      },
+      {
+        id: "t2b-6",
+        tier: "2B",
+        focus: "Câu phức Mệnh đề quan hệ chỉ vật (which)",
+        vi: "Cuốn từ điển song ngữ mà tôi mới mua ở hiệu sách hôm qua có rất nhiều ví dụ thực tế.",
+        hints: {
+          subject: "The bilingual dictionary which I just bought at the bookstore yesterday",
+          verb: "has many practical examples",
+          adverbial: "at the bookstore yesterday"
+        },
+        vocab: ["bilingual dictionary (từ điển song ngữ)", "practical examples (ví dụ thực tế)"],
+        modelEn: "The bilingual dictionary which I just bought at the bookstore yesterday has many practical examples.",
+        acceptedAlternatives: [
+          "The bilingual dictionary that I bought at the bookstore yesterday has lots of practical examples."
+        ],
+        keywords: ["bilingual", "dictionary", "which", "that", "bought", "bookstore", "yesterday", "has", "many", "practical", "examples"]
+      },
+      {
+        id: "t2b-7",
+        tier: "2B",
+        focus: "Câu phức chỉ Thời gian trong quá khứ (while / when)",
+        vi: "Trong khi đội ngũ kỹ thuật đang kiểm tra hệ thống âm thanh, các sinh viên đã ổn định chỗ ngồi trong hội trường.",
+        hints: {
+          subject: "While the technical team / the students",
+          verb: "was checking the sound system / took their seats",
+          adverbial: "in the auditorium / hall"
+        },
+        vocab: ["while (trong khi)", "technical team (đội ngũ kỹ thuật)", "sound system (hệ thống âm thanh)", "take seats (ổn định chỗ ngồi)", "auditorium / hall (hội trường)"],
+        modelEn: "While the technical team was checking the sound system, the students took their seats in the auditorium.",
+        acceptedAlternatives: [
+          "While the technical team was testing the sound system, students settled into their seats in the hall."
+        ],
+        keywords: ["while", "technical", "team", "checking", "testing", "sound", "system", "students", "seats", "auditorium", "hall"]
+      },
+      {
+        id: "t2b-8",
+        tier: "2B",
+        focus: "Câu phức kết hợp Nguyên nhân & Mệnh đề quan hệ (because + who)",
+        vi: "Khách hàng rất hài lòng vì nhân viên tư vấn người mà hỗ trợ họ đã giải thích mọi thủ tục rất rõ ràng.",
+        hints: {
+          subject: "The customers / the consultant who assisted them",
+          verb: "were very satisfied / explained all procedures very clearly",
+          adverbial: "because + mệnh đề nguyên nhân"
+        },
+        vocab: ["satisfied (hài lòng)", "consultant (nhân viên tư vấn)", "assist (hỗ trợ)", "procedures (thủ tục)"],
+        modelEn: "The customers were very satisfied because the consultant who assisted them explained all procedures very clearly.",
+        acceptedAlternatives: [
+          "Customers were very satisfied because the advisor who helped them explained all the procedures clearly."
+        ],
+        keywords: ["customers", "satisfied", "because", "consultant", "advisor", "who", "assisted", "helped", "explained", "procedures", "clearly"]
+      },
+      {
+        id: "t2b-9",
+        tier: "2B",
+        focus: "Câu phức chỉ Điều kiện phủ định (Unless / If ... not)",
+        vi: "Nếu trời không mưa vào chiều nay, chúng ta sẽ tổ chức trận đấu cầu lông giao hữu tại sân vận động.",
+        hints: {
+          subject: "If it / we",
+          verb: "does not rain / will organize a friendly badminton match",
+          adverbial: "this afternoon + at the stadium"
+        },
+        vocab: ["friendly badminton match (trận đấu cầu lông giao hữu)", "organize / hold (tổ chức)", "at the stadium (tại sân vận động)"],
+        modelEn: "If it does not rain this afternoon, we will organize a friendly badminton match at the stadium.",
+        acceptedAlternatives: [
+          "Unless it rains this afternoon, we will hold a friendly badminton match at the stadium."
+        ],
+        keywords: ["if", "unless", "rain", "rains", "afternoon", "will", "organize", "hold", "friendly", "badminton", "match", "stadium"]
+      },
+      {
+        id: "t2b-10",
+        tier: "2B",
+        focus: "Câu phức Mệnh đề quan hệ bổ nghĩa cho cả sự việc (, which)",
+        vi: "Anh ấy luôn đến lớp đúng giờ và chuẩn bị bài kỹ lưỡng, điều này khiến các đồng nghiệp rất ngưỡng mộ.",
+        hints: {
+          subject: "He / which",
+          verb: "always arrives at class on time and prepares lessons thoroughly / makes his colleagues admire him very much",
+          adverbial: "on time + thoroughly (Dùng dấu phẩy trước 'which' để thay cho cả vế trước)"
+        },
+        vocab: ["arrive on time (đến đúng giờ)", "prepare lessons thoroughly (chuẩn bị bài kỹ lưỡng)", "colleagues (đồng nghiệp)", "admire (ngưỡng mộ)"],
+        modelEn: "He always arrives at class on time and prepares lessons thoroughly, which makes his colleagues admire him very much.",
+        acceptedAlternatives: [
+"He always comes to class on time and prepares his lessons carefully, which makes his colleagues admire him a lot."
+],
+keywords: ["always", "arrives", "comes", "class", "time", "prepares", "lessons", "thoroughly", "carefully", "which", "makes", "colleagues", "admire"]
+},
+
+      // TIER 3: 6 ITEMS (Paragraphs)
+      {
+        id: "t3-1",
+        tier: "3",
+        focus: "Đoạn văn mô tả không gian học tập và thói quen đọc sách",
+        vi: "Góc học tập nhỏ bên cửa sổ của tôi luôn ngập tràn ánh sáng tự nhiên vào buổi sáng. Mỗi ngày sau giờ làm việc, tôi ngồi ở đó đọc sách chuyên ngành và ghi lại những ý tưởng hay. Nhờ không gian yên tĩnh này, tôi tập trung tốt hơn và nhớ kiến thức lâu hơn.",
+        hints: {
+          subject: "My small study corner by the window / I",
+          verb: "is always filled with / sit and read / focus better and remember",
+          adverbial: "in the morning / every day after work / thanks to this quiet space"
+        },
+        vocab: ["study corner (góc học tập)", "natural light (ánh sáng tự nhiên)", "specialized books (sách chuyên ngành)", "note down ideas (ghi lại ý tưởng)", "quiet space (không gian yên tĩnh)"],
+        modelEn: "My small study corner by the window is always filled with natural light in the morning. Every day after work, I sit there to read specialized books and note down good ideas. Thanks to this quiet space, I focus better and remember knowledge longer.",
+        acceptedAlternatives: [
+          "My small study corner next to the window is always full of natural light in the morning. Every day after work, I sit there reading specialized books and writing down good ideas. Thanks to this quiet space, I focus better and retain knowledge longer."
+        ],
+        keywords: ["small", "study", "corner", "window", "natural", "light", "morning", "every", "day", "after", "work", "read", "books", "ideas", "quiet", "space", "focus", "remember"]
+      },
+      {
+        id: "t3-2",
+        tier: "3",
+        focus: "Đoạn văn về chuẩn bị cho một chuyến công tác ngắn ngày",
+        vi: "Tuần tới, khoa tôi sẽ có một chuyến công tác ngắn ngày tại Đà Nẵng để khảo sát thực tế. Hôm nay, cả nhóm đang rà soát lại lịch trình làm việc, chuẩn bị tài liệu và đặt phòng khách sạn gần địa điểm họp. Mọi người đều hào hứng vì chuyến đi sẽ mang lại nhiều kinh nghiệm thực tiễn.",
+        hints: {
+          subject: "My department / the whole team / everyone",
+          verb: "will have a short business trip / is reviewing / feels excited",
+          adverbial: "next week in Da Nang / today / near the meeting venue"
+        },
+        vocab: ["department (khoa / phòng ban)", "business trip (chuyến công tác)", "field survey / site visit (khảo sát thực tế)", "review the schedule (rà soát lịch trình)", "practical experience (kinh nghiệm thực tiễn)"],
+        modelEn: "Next week, my department will have a short business trip to Da Nang for a field survey. Today, the whole team is reviewing the work schedule, preparing documents, and booking hotel rooms near the meeting venue. Everyone feels excited because the trip will bring valuable practical experience.",
+        acceptedAlternatives: [
+          "Next week, my department has a short business trip in Da Nang to conduct a field survey. Today, the whole team is reviewing the schedule, preparing documents, and booking a hotel near the meeting venue. Everyone is excited because the trip will bring plenty of practical experience."
+        ],
+        keywords: ["next", "week", "department", "short", "business", "trip", "da", "nang", "field", "survey", "today", "team", "reviewing", "schedule", "documents", "hotel", "excited", "practical", "experience"]
+      },
+      {
+        id: "t3-3",
+        tier: "3",
+        focus: "Đoạn văn về nấu ăn tại nhà cùng gia đình vào cuối tuần",
+        vi: "Vào chiều thứ Bảy, mẹ và tôi thường cùng nhau nấu bữa tối tại nhà thay vì ăn ngoài. Mẹ chọn mua rau củ tươi ở chợ địa phương, còn tôi phụ trách nhặt rau và dọn bàn ăn. Những bữa cơm giản dị nhưng ấm áp giúp gia đình gắn kết hơn sau những ngày bận rộn.",
+        hints: {
+          subject: "Mom and I / Mom / I / simple yet warm family meals",
+          verb: "often cook dinner together / buys fresh vegetables / prepare vegetables and set the table / help connect",
+          adverbial: "on Saturday afternoons / at home / at the local market"
+        },
+        vocab: ["instead of eating out (thay vì ăn ngoài)", "local market (chợ địa phương)", "set the dining table (dọn bàn ăn)", "simple yet warm (giản dị nhưng ấm áp)", "bond / connect (gắn kết)"],
+        modelEn: "On Saturday afternoons, Mom and I often cook dinner together at home instead of eating out. Mom buys fresh vegetables at the local market, while I prepare the vegetables and set the table. Simple yet warm family meals help us bond more closely after busy days.",
+        acceptedAlternatives: [
+          "On Saturday afternoon, my mom and I usually cook dinner together at home instead of eating out. Mom buys fresh vegetables at the local market, while I prepare the veggies and set the table. Simple yet warm meals help our family connect more closely after busy days."
+        ],
+        keywords: ["saturday", "afternoon", "mom", "mother", "cook", "dinner", "home", "instead", "eating", "out", "fresh", "vegetables", "local", "market", "table", "simple", "warm", "family", "busy"]
+      },
+      {
+        id: "t3-4",
+        tier: "3",
+        focus: "Đoạn văn về lợi ích của việc ghi chép từ vựng theo ngữ cảnh",
+        vi: "Nhiều người học tiếng Anh thường cố gắng học thuộc lòng danh sách từ vựng dài mà ít đặt câu. Tuy nhiên, ghi nhớ từ mới thông qua câu ví dụ và ngữ cảnh thực tế hiệu quả hơn nhiều. Khi gắn từ với tình huống cụ thể, bạn sẽ dễ dàng sử dụng chúng chính xác khi nói và viết.",
+        hints: {
+          subject: "Many English learners / memorizing word new words through example sentences / you",
+          verb: "try to memorize / is much more effective / can easily use",
+          adverbial: "in real contexts / accurately when speaking and writing"
+        },
+        vocab: ["memorize / learn by heart (học thuộc lòng)", "example sentences (câu ví dụ)", "real context (ngữ cảnh thực tế)", "specific situations (tình huống cụ thể)", "accurately (chính xác)"],
+        modelEn: "Many English learners often try to memorize long vocabulary lists without making sentences. However, learning new words through example sentences and real contexts is much more effective. When you connect words to specific situations, you can easily use them accurately when speaking and writing.",
+        acceptedAlternatives: [
+          "Many English learners try to memorize long word lists without writing sentences. However, remembering new words through example sentences and real context is much more effective. When you link words to specific situations, you can easily use them accurately while speaking and writing."
+        ],
+        keywords: ["many", "english", "learners", "memorize", "vocabulary", "lists", "however", "words", "example", "sentences", "context", "effective", "specific", "situations", "easily", "use", "accurately", "speaking", "writing"]
+      },
+      {
+        id: "t3-5",
+        tier: "3",
+        focus: "Đoạn văn ngắn kể về một buổi chiều dạo bộ bên bờ sông",
+        vi: "Hôm qua, gió thổi nhẹ dọc bờ sông vào lúc hoàng hôn khiến không khí trở nên dễ chịu. Nhiều người dân đi bộ tập thể dục, đạp xe hoặc trò chuyện thư giãn bên ghế đá. Cảnh vật bình yên ấy xua tan mệt mỏi sau một ngày làm việc căng thẳng.",
+        hints: {
+          subject: "Yesterday / many local people / that peaceful scenery",
+          verb: "a gentle breeze blew / walk, cycle, or chat / washes away fatigue",
+          adverbial: "along the riverbank at sunset / on stone benches / after a stressful workday"
+        },
+        vocab: ["gentle breeze (gió thổi nhẹ)", "riverbank (bờ sông)", "sunset (hoàng hôn)", "stone benches (ghế đá)", "wash away fatigue (xua tan mệt mỏi)", "stressful workday (ngày làm việc căng thẳng)"],
+        modelEn: "Yesterday, a gentle breeze blew along the riverbank at sunset, making the air pleasant. Many local people walked for exercise, cycled, or chatted relaxingly on stone benches. That peaceful scenery washed away fatigue after a stressful workday.",
+        acceptedAlternatives: [
+          "Yesterday, a gentle breeze blew along the river at sunset and made the weather pleasant. Many residents walked for exercise, rode bikes, or chatted on stone benches. That peaceful scenery washed away fatigue after a stressful workday."
+        ],
+        keywords: ["yesterday", "gentle", "breeze", "blew", "riverbank", "river", "sunset", "pleasant", "people", "walked", "cycled", "chatted", "stone", "benches", "peaceful", "scenery", "fatigue", "stressful", "workday"]
+      },
+      {
+        id: "t3-6",
+        tier: "3",
+        focus: "Đoạn văn ngắn về lập kế hoạch học tập hiệu quả mỗi tuần",
+        vi: "Vào tối Chủ nhật hàng tuần, tôi dành khoảng hai mươi phút lập kế hoạch cho tuần mới. Tôi chia nhỏ mục tiêu lớn thành từng việc cụ thể và ưu tiên những nhiệm vụ quan trọng nhất. Cách làm này giúp tôi chủ động quản lý thời gian và tránh bị dồn việc vào cuối tuần.",
+        hints: {
+          subject: "Every Sunday evening / I / this approach",
+          verb: "spend about twenty minutes planning / break big goals down / helps me manage time proactively",
+          adverbial: "for the new week / into specific tasks / avoid piling up work"
+        },
+        vocab: ["every sunday evening (tối chủ nhật hàng tuần)", "break big goals down (chia nhỏ mục tiêu lớn)", "prioritize important tasks (ưu tiên nhiệm vụ quan trọng)", "manage time proactively (chủ động quản lý thời gian)", "avoid piling up work (tránh dồn việc)"],
+        modelEn: "Every Sunday evening, I spend about twenty minutes planning for the new week. I break big goals down into specific tasks and prioritize the most important ones. This approach helps me manage time proactively and avoid piling up work at the end of the week.",
+        acceptedAlternatives: [
+          "On Sunday evenings, I spend about twenty minutes planning for the week ahead. I break large goals down into specific tasks and prioritize the most important tasks. This approach helps me manage my time proactively and avoid piling up work on weekends."
+        ],
+        keywords: ["sunday", "evening", "spend", "twenty", "minutes", "planning", "new", "week", "break", "goals", "specific", "tasks", "prioritize", "important", "approach", "helps", "manage", "time", "avoid", "work"]
+      },
+          // =========================================================================
+      // BỔ SUNG 20 CÂU BÀI TẬP MỞ RỘNG (ĐẦY ĐỦ 5 NHÓM CẤP ĐỘ)
+      // =========================================================================
+
+      // --- NHÓM 0A: CÂU ĐƠN & MỞ RỘNG TỪNG THÀNH PHẦN (4 CÂU MỚI) ---
+      {
+        id: "base-9",
+        tier: "01",
+        focus: "1. Câu đơn cơ bản (S + V + O)",
+        vi: "Bác sĩ khám bệnh nhân.",
+        hints: {
+          subject: "Doctors / The doctor",
+          verb: "examine / check patients",
+          adverbial: "(Giữ khung S + V + O ngắn gọn, đúng thì hiện tại đơn)"
+        },
+        vocab: ["doctor (bác sĩ)", "examine / check (khám bệnh)", "patients (bệnh nhân)"],
+        modelEn: "The doctor examines patients.",
+        acceptedAlternatives: [
+          "Doctors examine patients.",
+          "The doctor checks patients."
+        ],
+        keywords: ["doctor", "doctors", "examines", "examine", "checks", "patients"]
+      },
+      {
+        id: "base-10",
+        tier: "01",
+        focus: "2. Câu đơn mở rộng Chủ ngữ (Expanded Subject)",
+        vi: "Những bác sĩ giàu kinh nghiệm tại bệnh viện trung tâm khám bệnh nhân.",
+        hints: {
+          subject: "Experienced doctors at the central hospital",
+          verb: "examine patients",
+          adverbial: "(Mở rộng cụm danh từ Chủ ngữ với tính từ & cụm nơi chốn)"
+        },
+        vocab: ["experienced (giàu kinh nghiệm)", "central hospital (bệnh viện trung tâm)"],
+        modelEn: "Experienced doctors at the central hospital examine patients.",
+        acceptedAlternatives: [
+          "The experienced doctors at the central hospital examine patients."
+        ],
+        keywords: ["experienced", "doctors", "central", "hospital", "examine", "patients"]
+      },
+      {
+        id: "base-11",
+        tier: "01",
+        focus: "3. Câu đơn mở rộng Động từ (Expanded Verb)",
+        vi: "Bác sĩ luôn tận tình lắng nghe và kiểm tra sức khỏe cho bệnh nhân.",
+        hints: {
+          subject: "The doctor",
+          verb: "always attentively listens to and checks the health of",
+          adverbial: "(Mở rộng động từ với trạng từ cách thức & hai động từ song hành)"
+        },
+        vocab: ["attentively / carefully (tận tình, chăm chú)", "listen to (lắng nghe)", "check the health of (kiểm tra sức khỏe)"],
+        modelEn: "The doctor always attentively listens to and checks the health of patients.",
+        acceptedAlternatives: [
+          "Doctors always listen to and check the health of patients attentively."
+        ],
+        keywords: ["doctor", "always", "attentively", "listens", "listen", "checks", "health", "patients"]
+      },
+      {
+        id: "base-12",
+        tier: "01",
+        focus: "4. Câu đơn mở rộng Trạng ngữ (Expanded Adverbial)",
+        vi: "Bác sĩ khám bệnh nhân rất cẩn thận tại phòng khám vào mỗi buổi sáng.",
+        hints: {
+          subject: "The doctor",
+          verb: "examines patients",
+          adverbial: "very carefully (cách thức) + at the clinic (nơi chốn) + every morning (thời gian)"
+        },
+        vocab: ["very carefully (rất cẩn thận)", "at the clinic (tại phòng khám)", "every morning (vào mỗi buổi sáng)"],
+        modelEn: "The doctor examines patients very carefully at the clinic every morning.",
+        acceptedAlternatives: [
+          "Doctors examine patients very carefully at the clinic every morning."
+        ],
+        keywords: ["doctor", "examines", "patients", "carefully", "clinic", "every", "morning"]
+      },
+
+      // --- NHÓM 0B: CÂU KÉP & MỞ RỘNG TỪNG THÀNH PHẦN (4 CÂU MỚI) ---
+      {
+        id: "base-13",
+        tier: "02",
+        focus: "5. Câu kép cơ bản (S1 + V1, but + S2 + V2)",
+        vi: "Bộ phim rất dài, nhưng khán giả vẫn ở lại.",
+        hints: {
+          subject: "Vế 1: The movie / Vế 2: the audience",
+          verb: "Vế 1: was very long / Vế 2: still stayed",
+          adverbial: "(Dùng ', but' để nối hai mệnh đề mang ý tương phản nhẹ)"
+        },
+        vocab: ["movie / film (bộ phim)", "audience (khán giả)", "still stay (vẫn ở lại)"],
+        modelEn: "The movie was very long, but the audience still stayed.",
+        acceptedAlternatives: [
+          "The film was very long, but the audience still stayed."
+        ],
+        keywords: ["movie", "film", "long", "but", "audience", "still", "stayed"]
+      },
+      {
+        id: "base-14",
+        tier: "02",
+        focus: "6. Câu kép mở rộng Chủ ngữ (Expanded Subjects)",
+        vi: "Bộ phim tài liệu lịch sử tối qua rất dài, nhưng toàn bộ khán giả trong rạp chiếu phim vẫn ở lại.",
+        hints: {
+          subject: "Vế 1: Last night's historical documentary / Vế 2: the entire audience in the cinema",
+          verb: "Vế 1: was very long / Vế 2: still stayed",
+          adverbial: "(Mở rộng cụm danh từ làm Chủ ngữ ở cả hai vế câu kép)"
+        },
+        vocab: ["historical documentary (phim tài liệu lịch sử)", "entire audience (toàn bộ khán giả)", "in the cinema / theater (trong rạp chiếu phim)"],
+        modelEn: "Last night's historical documentary was very long, but the entire audience in the cinema still stayed.",
+        acceptedAlternatives: [
+          "The historical documentary last night was very long, but all the audience in the theater still stayed."
+        ],
+        keywords: ["historical", "documentary", "long", "but", "audience", "cinema", "theater", "stayed"]
+      },
+      {
+        id: "base-15",
+        tier: "02",
+        focus: "7. Câu kép mở rộng Động từ (Expanded Verbs)",
+        vi: "Đầu bếp chuẩn bị và trang trí món ăn rất đẹp mắt, và thực khách hào hứng chụp ảnh.",
+        hints: {
+          subject: "Vế 1: The chef / Vế 2: the diners / guests",
+          verb: "Vế 1: prepared and decorated the dish very beautifully / Vế 2: excitedly took photos",
+          adverbial: "(Mở rộng động từ với trạng từ miêu tả hành động)"
+        },
+        vocab: ["chef (đầu bếp)", "decorate the dish (trang trí món ăn)", "beautifully (đẹp mắt)", "diners / guests (thực khách)", "excitedly take photos (hào hứng chụp ảnh)"],
+        modelEn: "The chef prepared and decorated the dish very beautifully, and the diners excitedly took photos.",
+        acceptedAlternatives: [
+          "The chef prepared and decorated the food very beautifully, and the guests excitedly took pictures."
+        ],
+        keywords: ["chef", "prepared", "decorated", "dish", "food", "beautifully", "and", "diners", "guests", "excitedly", "photos", "pictures"]
+      },
+      {
+        id: "base-16",
+        tier: "02",
+        focus: "8. Câu kép mở rộng Trạng ngữ (Expanded Adverbials)",
+        vi: "Cuối tuần trước chúng tôi cắm trại bên bờ biển suốt đêm, vì vậy sáng Chủ nhật mọi người thức dậy muộn hơn thường lệ.",
+        hints: {
+          subject: "Vế 1: We / Vế 2: everyone",
+          verb: "Vế 1: camped / Vế 2: woke up",
+          adverbial: "Vế 1: last weekend + by the beach + all night / Vế 2: on Sunday morning + later than usual"
+        },
+        vocab: ["camp by the beach (cắm trại bên bờ biển)", "all night (suốt đêm)", "later than usual (muộn hơn thường lệ)"],
+        modelEn: "Last weekend we camped by the beach all night, so on Sunday morning everyone woke up later than usual.",
+        acceptedAlternatives: [
+          "We camped by the beach all night last weekend, so everyone woke up later than usual on Sunday morning."
+        ],
+        keywords: ["weekend", "camped", "beach", "all", "night", "so", "sunday", "morning", "everyone", "woke", "later", "usual"]
+      },
+
+      // --- TẦNG 1: CÂU ĐƠN MỞ RỘNG TOÀN DIỆN (4 CÂU MỚI) ---
+      {
+        id: "t1-8",
+        tier: "1",
+        focus: "Mở rộng Chủ ngữ + Động từ khuyết thiếu + Trạng ngữ mục đích",
+        vi: "Các tình nguyện viên trẻ tuổi ở địa phương đang dọn dẹp rác thải nhựa dọc bãi biển để bảo vệ môi trường biển.",
+        hints: {
+          subject: "Young local volunteers",
+          verb: "are cleaning up plastic waste",
+          adverbial: "along the beach + to protect the marine environment"
+        },
+        vocab: ["local volunteers (tình nguyện viên địa phương)", "clean up plastic waste (dọn dẹp rác thải nhựa)", "along the beach (dọc bãi biển)", "marine environment (môi trường biển)"],
+        modelEn: "Young local volunteers are cleaning up plastic waste along the beach to protect the marine environment.",
+        acceptedAlternatives: [
+          "The young local volunteers are cleaning up plastic trash along the beach in order to protect the marine environment."
+        ],
+        keywords: ["young", "local", "volunteers", "cleaning", "plastic", "waste", "trash", "beach", "protect", "marine", "environment"]
+      },
+      {
+        id: "t1-9",
+        tier: "1",
+        focus: "Mở rộng Chủ ngữ cụm phân từ + Trạng ngữ nơi chốn/thời gian",
+        vi: "Chiếc xe buýt điện mới chạy qua trung tâm thành phố giúp giảm ô nhiễm không khí đáng kể vào giờ cao điểm.",
+        hints: {
+          subject: "The new electric bus running through the city center",
+          verb: "helps reduce air pollution",
+          adverbial: "significantly + during rush hour"
+        },
+        vocab: ["electric bus (xe buýt điện)", "city center (trung tâm thành phố)", "air pollution (ô nhiễm không khí)", "significantly (đáng kể)", "rush hour (giờ cao điểm)"],
+        modelEn: "The new electric bus running through the city center helps reduce air pollution significantly during rush hour.",
+        acceptedAlternatives: [
+          "New electric buses running through the city center help reduce air pollution significantly during rush hours."
+        ],
+        keywords: ["new", "electric", "bus", "buses", "city", "center", "reduce", "air", "pollution", "significantly", "rush", "hour"]
+      },
+      {
+        id: "t1-10",
+        tier: "1",
+        focus: "Mở rộng Động từ (Quá khứ đơn) + Trạng ngữ cách thức/nơi chốn/thời gian",
+vi: "Đội tuyển bóng đá quốc gia đã thi đấu vô cùng quả cảm trên sân vận động chật kín khán giả tối qua.",
+hints: {
+subject: "The national football team",
+verb: "played",
+adverbial: "extremely bravely (cách thức) + in the crowded stadium (nơi chốn) + last night (thời gian)"
+},
+vocab: ["national football team (đội tuyển bóng đá quốc gia)", "extremely bravely (vô cùng quả cảm)", "crowded / packed stadium (sân vận động chật kín khán giả)"],
+modelEn: "The national football team played extremely bravely in the packed stadium last night.",
+acceptedAlternatives: [
+"The national soccer team played very bravely in the crowded stadium last night."
+],
+keywords: ["national", "football", "soccer", "team", "played", "bravely", "packed", "crowded", "stadium", "last", "night"]
+},
+{
+id: "t1-11",
+tier: "1",
+focus: "Mở rộng Chủ ngữ + Động từ + Trạng ngữ phương tiện/thời gian",
+vi: "Nhiều du khách nước ngoài thích khám phá các khu chợ đêm địa phương bằng xe máy vào buổi tối.",
+hints: {
+subject: "Many foreign tourists",
+verb: "enjoy / love exploring local night markets",
+adverbial: "by motorbike + in the evening"
+},
+vocab: ["foreign tourists (du khách nước ngoài)", "explore (khám phá)", "local night markets (chợ đêm địa phương)", "by motorbike (bằng xe máy)"],
+modelEn: "Many foreign tourists enjoy exploring local night markets by motorbike in the evening.",
+acceptedAlternatives: [
+"Many foreign visitors love exploring local night markets by motorbike in the evenings."
+],
+keywords: ["many", "foreign", "tourists", "visitors", "enjoy", "love", "exploring", "local", "night", "markets", "motorbike", "evening"]
+},
+// --- TẦNG 2: CÂU KÉP MỞ RỘNG TOÀN DIỆN (4 CÂU MỚI) ---
+{
+id: "t2-8",
+tier: "2A",
+focus: "Câu kép với 'so' + Mở rộng Chủ ngữ và Trạng ngữ nguyên nhân/kết quả",
+vi: "Công nghệ trí tuệ nhân tạo đang phát triển rất nhanh chóng, vì vậy người lao động cần học thêm kỹ năng mới mỗi ngày.",
+hints: {
+subject: "Vế 1: Artificial intelligence technology / Vế 2: workers",
+verb: "Vế 1: is developing very rapidly / Vế 2: need to learn new skills",
+adverbial: "Vế 2: every day"
+},
+vocab: ["artificial intelligence (trí tuệ nhân tạo)", "develop rapidly (phát triển nhanh chóng)", "workers (người lao động)", "learn new skills (học kỹ năng mới)"],
+modelEn: "Artificial intelligence technology is developing very rapidly, so workers need to learn new skills every day.",
+acceptedAlternatives: [
+"AI technology is developing very fast, so workers need to learn new skills every day."
+],
+keywords: ["artificial", "intelligence", "ai", "technology", "developing", "rapidly", "fast", "so", "workers", "need", "learn", "new", "skills", "every", "day"]
+},
+{
+id: "t2-9",
+tier: "2A",
+focus: "Câu kép với 'but' + Mở rộng trạng ngữ thời gian/nơi chốn",
+vi: "Cửa hàng bánh mì ở đầu phố luôn đông khách vào giờ ăn trưa, nhưng nhân viên vẫn phục vụ rất nhanh nhẹn.",
+hints: {
+subject: "Vế 1: The banh mi shop at the beginning of the street / Vế 2: the staff",
+verb: "Vế 1: is always crowded / Vế 2: still serve customers",
+adverbial: "Vế 1: at lunchtime / Vế 2: very quickly"
+},
+vocab: ["at the beginning of the street (ở đầu phố)", "crowded with customers (đông khách)", "at lunchtime (vào giờ ăn trưa)", "staff (nhân viên)", "serve quickly (phục vụ nhanh nhẹn)"],
+modelEn: "The banh mi shop at the beginning of the street is always crowded at lunchtime, but the staff still serve customers very quickly.",
+acceptedAlternatives: [
+"The bakery at the start of the street is always busy at lunchtime, but the staff still serve very quickly."
+],
+keywords: ["shop", "bakery", "street", "always", "crowded", "busy", "lunchtime", "but", "staff", "still", "serve", "quickly"]
+},
+{
+id: "t2-10",
+tier: "2A",
+focus: "Câu kép với 'and' + Mở rộng Chủ ngữ và Trạng ngữ đồng thời",
+vi: "Ánh nắng ban mai chiếu rọi qua tán cây xanh trong vườn, và những chú chim nhỏ hót líu lo trên cành.",
+hints: {
+subject: "Vế 1: The morning sunlight / Vế 2: little birds",
+verb: "Vế 1: shines through the green leaves / Vế 2: chirp cheerfully",
+adverbial: "Vế 1: in the garden / Vế 2: on the branches"
+},
+vocab: ["morning sunlight (ánh nắng ban mai)", "shine through (chiếu rọi qua)", "green leaves (tán lá xanh)", "chirp cheerfully (hót líu lo vui tươi)", "branches (cành cây)"],
+modelEn: "The morning sunlight shines through the green leaves in the garden, and little birds chirp cheerfully on the branches.",
+acceptedAlternatives: [
+"Morning sunlight shines through the green foliage in the garden, and small birds sing cheerfully on the branches."
+],
+keywords: ["morning", "sunlight", "shines", "through", "green", "leaves", "garden", "and", "birds", "chirp", "sing", "cheerfully", "branches"]
+},
+{
+id: "t2-11",
+tier: "2A",
+focus: "Câu kép với 'yet' + Mở rộng động từ và trạng ngữ tần suất",
+vi: "Ông nội tôi đã ngoài bảy mươi tuổi, nhưng ông vẫn đạp xe tập thể dục quanh công viên mỗi sáng.",
+hints: {
+subject: "Vế 1: My grandfather / Vế 2: he",
+verb: "Vế 1: is over seventy years old / Vế 2: still rides his bicycle to exercise",
+adverbial: "Vế 2: around the park every morning"
+},
+vocab: ["over seventy years old (ngoài bảy mươi tuổi)", "ride a bicycle (đạp xe)", "exercise (tập thể dục)", "around the park (quanh công viên)"],
+modelEn: "My grandfather is over seventy years old, yet he still rides his bicycle to exercise around the park every morning.",
+acceptedAlternatives: [
+"My grandpa is over seventy years old, but he still cycles to exercise around the park every morning."
+],
+keywords: ["grandfather", "grandpa", "over", "seventy", "years", "old", "yet", "but", "still", "rides", "cycles", "bicycle", "exercise", "park", "every", "morning"]
+},
+// --- TẦNG 3: CÁC ĐOẠN VĂN HOÀN CHỈNH (4 ĐOẠN VĂN MỚI) ---
+{
+id: "t3-7",
+tier: "3",
+focus: "Đoạn văn về lợi ích của việc tập thể dục buổi sáng",
+vi: "Tập thể dục buổi sáng mang lại nhiều lợi ích tuyệt vời cho cả sức khỏe thể chất lẫn tinh thần. Chỉ cần ba mươi phút chạy bộ hoặc tập yoga ngoài trời giúp cơ thể tràn đầy năng lượng suốt cả ngày. Nhờ đó, bạn sẽ làm việc hiệu quả hơn và ngủ ngon hơn vào ban đêm.",
+hints: {
+subject: "Morning exercise / just thirty minutes of jogging or outdoor yoga / you",
+verb: "brings many wonderful benefits / helps the body feel full of energy / will work more effectively and sleep better",
+adverbial: "for both physical and mental health / all day long / at night"
+},
+vocab: ["physical and mental health (sức khỏe thể chất lẫn tinh thần)", "full of energy (tràn đầy năng lượng)", "all day long (suốt cả ngày)", "as a result / consequently (nhờ đó)", "sleep better (ngủ ngon hơn)"],
+modelEn: "Morning exercise brings many wonderful benefits for both physical and mental health. Just thirty minutes of jogging or outdoor yoga helps the body feel full of energy all day long. As a result, you will work more effectively and sleep better at night.",
+acceptedAlternatives: [
+"Exercising in the morning brings great benefits to both physical and mental health. Just thirty minutes of jogging or outdoor yoga helps your body stay energetic all day. Consequently, you will work more productively and sleep better at night."
+],
+keywords: ["morning", "exercise", "benefits", "physical", "mental", "health", "thirty", "minutes", "jogging", "yoga", "energy", "day", "work", "effectively", "sleep", "better", "night"]
+},
+{
+id: "t3-8",
+tier: "3",
+focus: "Đoạn văn về trải nghiệm khám phá ẩm thực đường phố Việt Nam",
+vi: "Khi đến thăm Việt Nam, du khách quốc tế luôn ấn tượng bởi sự đa dạng của ẩm thực đường phố. Từ bánh mì giòn rụm buổi sáng đến bát phở bò nóng hổi buổi tối, mỗi món ăn đều mang hương vị đậm đà khó quên. Hơn nữa, giá cả rất phải chăng và người bán hàng luôn mỉm cười thân thiện.",
+hints: {
+subject: "When visiting Vietnam, international tourists / every dish / prices / vendors",
+verb: "are always impressed by / carries an unforgettable rich flavor / are very affordable / always smile",
+adverbial: "from crispy banh mi in the morning to hot beef pho in the evening / warmly / friendly"
+},
+vocab: ["international tourists (du khách quốc tế)", "be impressed by (ấn tượng bởi)", "diversity of street food (sự đa dạng của ẩm thực đường phố)", "unforgettable rich flavor (hương vị đậm đà khó quên)", "affordable (phải chăng)", "vendors (người bán hàng)"],
+modelEn: "When visiting Vietnam, international tourists are always impressed by the diversity of street food. From crispy banh mi in the morning to hot beef pho in the evening, every dish carries an unforgettable rich flavor. Moreover, the prices are very affordable and vendors always smile warmly.",
+acceptedAlternatives: [
+"When visiting Vietnam, foreign tourists are always impressed by the variety of street food. From crispy banh mi in the morning to hot beef pho at night, each dish has a rich, unforgettable taste. Furthermore, prices are very reasonable and sellers always smile kindly."
+],
+keywords: ["visiting", "vietnam", "international", "foreign", "tourists", "impressed", "street", "food", "crispy", "banh", "mi", "pho", "flavor", "taste", "prices", "affordable", "reasonable", "smile"]
+},
+{
+id: "t3-9",
+tier: "3",
+focus: "Đoạn văn về thói quen bảo vệ môi trường trong sinh hoạt hằng ngày",
+vi: "Bảo vệ môi trường bắt đầu từ những hành động nhỏ ngay trong ngôi nhà của mỗi chúng ta. Gia đình tôi luôn phân loại rác tái chế, tắt các thiết bị điện khi không sử dụng và mang theo túi vải khi đi siêu thị. Những thói quen đơn giản này giúp tiết kiệm tài nguyên và giữ cho khu phố luôn xanh sạch.",
+hints: {
+subject: "Protecting the environment / my family / these simple habits",
+verb: "starts with small actions / always sorts recyclable waste, turns off electrical devices, and brings canvas bags / help save resources",
+adverbial: "right inside our own homes / when not in use / when going to the supermarket"
+},
+vocab: ["protecting the environment (bảo vệ môi trường)", "sort recyclable waste (phân loại rác tái chế)", "electrical devices (thiết bị điện)", "canvas bags (túi vải)", "save resources (tiết kiệm tài nguyên)"],
+modelEn: "Protecting the environment starts with small actions right inside our own homes. My family always sorts recyclable waste, turns off electrical devices when not in use, and brings canvas bags when going to the supermarket. These simple habits help save resources and keep our neighborhood green and clean.",
+acceptedAlternatives: [
+"Environmental protection begins with small actions right in our homes. My family always separates recyclable trash, switches off electronics when not in use, and carries cloth bags to the supermarket. These simple habits help save resources and keep the neighborhood clean and green."
+],
+keywords: ["protecting", "environment", "small", "actions", "home", "family", "recyclable", "waste", "trash", "turns", "off", "devices", "bags", "supermarket", "habits", "save", "resources", "green", "clean"]
+},
+{
+id: "t3-10",
+tier: "3",
+focus: "Đoạn văn về việc ứng dụng công nghệ trong giảng dạy hiện đại",
+vi: "Ngày nay, công nghệ hiện đại đã thay đổi cách giáo viên giảng bài và học sinh tiếp thu kiến thức. Các bài giảng trực quan kết hợp hình ảnh, âm thanh và bài tập tương tác giúp tiết học trở nên sinh động hơn nhiều. Nhờ vậy, học sinh chủ động tham gia thảo luận và tự tin giao tiếp bằng tiếng Anh.",
+hints: {
+subject: "Nowadays, modern technology / visual lessons combining images, audio, and interactive exercises / students",
+verb: "has changed / help make classes much more lively / actively join discussions and communicate confidently",
+adverbial: "in English"
+},
+vocab: ["modern technology (công nghệ hiện đại)", "absorb knowledge (tiếp thu kiến thức)", "visual lessons (bài giảng trực quan)", "interactive exercises (bài tập tương tác)", "actively join discussions (chủ động tham gia thảo luận)"],
+modelEn: "Nowadays, modern technology has changed how teachers deliver lessons and how students absorb knowledge. Visual lessons combining images, audio, and interactive exercises help make classes much more lively. Thanks to that, students actively join discussions and communicate confidently in English.",
+acceptedAlternatives: [
+"Today, modern technology has transformed the way teachers teach and students learn. Visual lessons with images, sound, and interactive exercises make lessons much more engaging. As a result, students actively participate in discussions and communicate in English with confidence."
+],
+keywords: ["nowadays", "today", "modern", "technology", "changed", "teachers", "students", "knowledge", "visual", "lessons", "images", "audio", "interactive", "exercises", "lively", "discussions", "confidently", "english"]
+},
+// =========================================================================
+      // BỔ SUNG TIẾP 20 CÂU BÀI TẬP MỞ RỘNG (NÂNG TỔNG LÊN 68 BÀI)
+      // =========================================================================
+
+      // --- NHÓM 0A: CÂU ĐƠN & MỞ RỘNG TỪNG THÀNH PHẦN (4 CÂU MỚI) ---
+      {
+        id: "base-17",
+        tier: "01",
+        focus: "1. Câu đơn cơ bản (S + V + O)",
+        vi: "Kỹ sư sửa chữa máy tính.",
+        hints: {
+          subject: "The engineer / Engineers",
+          verb: "repairs / fixes computers",
+          adverbial: "(Giữ khung S + V + O gọn gàng, đúng thì hiện tại đơn)"
+        },
+        vocab: ["engineer (kỹ sư)", "repair / fix (sửa chữa)", "computers (máy tính)"],
+        modelEn: "The engineer repairs computers.",
+        acceptedAlternatives: [
+          "Engineers repair computers.",
+          "The engineer fixes computers."
+        ],
+        keywords: ["engineer", "engineers", "repairs", "repair", "fixes", "computers"]
+      },
+      {
+        id: "base-18",
+        tier: "01",
+        focus: "2. Câu đơn mở rộng Chủ ngữ (Expanded Subject)",
+        vi: "Những kỹ sư phần mềm tài năng tại công ty công nghệ sửa chữa máy tính.",
+        hints: {
+          subject: "Talented software engineers at the technology company",
+          verb: "repair computers",
+          adverbial: "(Mở rộng cụm danh từ làm Chủ ngữ)"
+        },
+        vocab: ["talented (tài năng)", "software engineers (kỹ sư phần mềm)", "technology company (công ty công nghệ)"],
+        modelEn: "Talented software engineers at the technology company repair computers.",
+        acceptedAlternatives: [
+          "The talented software engineers at the tech company repair computers."
+        ],
+        keywords: ["talented", "software", "engineers", "technology", "tech", "company", "repair", "computers"]
+      },
+      {
+        id: "base-19",
+        tier: "01",
+        focus: "3. Câu đơn mở rộng Động từ (Expanded Verb)",
+        vi: "Kỹ sư luôn nhanh chóng kiểm tra và nâng cấp hệ thống máy tính.",
+        hints: {
+          subject: "The engineer",
+          verb: "always quickly checks and upgrades the computer system",
+          adverbial: "(Mở rộng động từ với trạng từ tần suất, cách thức và hai động từ song hành)"
+        },
+        vocab: ["quickly (nhanh chóng)", "check (kiểm tra)", "upgrade (nâng cấp)", "computer system (hệ thống máy tính)"],
+        modelEn: "The engineer always quickly checks and upgrades the computer system.",
+        acceptedAlternatives: [
+          "Engineers always check and upgrade the computer system quickly."
+        ],
+        keywords: ["engineer", "always", "quickly", "checks", "upgrades", "computer", "system"]
+      },
+      {
+        id: "base-20",
+        tier: "01",
+        focus: "4. Câu đơn mở rộng Trạng ngữ (Expanded Adverbial)",
+        vi: "Kỹ sư sửa chữa máy tính một cách chuyên nghiệp tại trung tâm bảo hành vào mỗi buổi chiều.",
+        hints: {
+          subject: "The engineer",
+          verb: "repairs computers",
+          adverbial: "professionally (cách thức) + at the service center (nơi chốn) + every afternoon (thời gian)"
+        },
+        vocab: ["professionally (một cách chuyên nghiệp)", "service center (trung tâm bảo hành)", "every afternoon (mỗi buổi chiều)"],
+        modelEn: "The engineer repairs computers professionally at the service center every afternoon.",
+        acceptedAlternatives: [
+          "Engineers repair computers professionally at the service center every afternoon."
+        ],
+        keywords: ["engineer", "repairs", "computers", "professionally", "service", "center", "every", "afternoon"]
+      },
+
+      // --- NHÓM 0B: CÂU KÉP & MỞ RỘNG TỪNG THÀNH PHẦN (4 CÂU MỚI) ---
+      {
+        id: "base-21",
+        tier: "02",
+        focus: "5. Câu kép cơ bản (S1 + V1, and + S2 + V2)",
+        vi: "Mẹ nấu bữa tối, và bố rửa bát đĩa.",
+        hints: {
+          subject: "Vế 1: Mom / Vế 2: Dad",
+          verb: "Vế 1: cooks dinner / Vế 2: washes the dishes",
+          adverbial: "(Dùng ', and' nối hai hành động song song của hai chủ ngữ khác nhau)"
+        },
+        vocab: ["cook dinner (nấu bữa tối)", "wash the dishes / do the dishes (rửa bát đĩa)"],
+        modelEn: "Mom cooks dinner, and Dad washes the dishes.",
+        acceptedAlternatives: [
+          "Mother cooks dinner, and Father does the dishes."
+        ],
+        keywords: ["mom", "mother", "cooks", "dinner", "and", "dad", "father", "washes", "does", "dishes"]
+      },
+      {
+        id: "base-22",
+        tier: "02",
+        focus: "6. Câu kép mở rộng Chủ ngữ (Expanded Subjects)",
+        vi: "Những người đầu bếp lành nghề trong nhà hàng hải sản chuẩn bị món ăn, và đội ngũ phục vụ nhanh nhẹn mang đồ ăn ra bàn.",
+        hints: {
+          subject: "Vế 1: Skilled chefs in the seafood restaurant / Vế 2: the agile serving staff",
+          verb: "Vế 1: prepare the dishes / Vế 2: bring the food to the tables",
+          adverbial: "(Mở rộng cụm danh từ làm Chủ ngữ ở cả hai vế)"
+        },
+        vocab: ["skilled chefs (đầu bếp lành nghề)", "seafood restaurant (nhà hàng hải sản)", "agile serving staff / waiters (đội ngũ phục vụ nhanh nhẹn)"],
+        modelEn: "Skilled chefs in the seafood restaurant prepare the dishes, and the agile waiters bring the food to the tables.",
+        acceptedAlternatives: [
+          "The skilled chefs in the seafood restaurant prepare dishes, and the quick serving staff bring food to the tables."
+        ],
+        keywords: ["skilled", "chefs", "seafood", "restaurant", "prepare", "dishes", "and", "waiters", "staff", "bring", "food", "tables"]
+      },
+      {
+        id: "base-23",
+        tier: "02",
+        focus: "7. Câu kép mở rộng Động từ (Expanded Verbs)",
+        vi: "Học sinh chăm chú lắng nghe và ghi chép bài giảng, vì vậy các em dễ dàng giải quyết bài tập về nhà.",
+        hints: {
+          subject: "Vế 1: The students / Vế 2: they",
+          verb: "Vế 1: attentively listened to and took notes on the lecture / Vế 2: easily solved the homework",
+          adverbial: "(Mở rộng động từ với trạng từ chỉ cách thức và kết quả)"
+        },
+        vocab: ["attentively (chăm chú)", "take notes on (ghi chép)", "easily solve (dễ dàng giải quyết)", "homework (bài tập về nhà)"],
+        modelEn: "The students attentively listened to and took notes on the lecture, so they easily solved the homework.",
+        acceptedAlternatives: [
+          "Students listened to and took notes on the lecture attentively, so they easily solved their homework."
+        ],
+        keywords: ["students", "attentively", "listened", "took", "notes", "lecture", "so", "easily", "solved", "homework"]
+      },
+      {
+        id: "base-24",
+        tier: "02",
+        focus: "8. Câu kép mở rộng Trạng ngữ (Expanded Adverbials)",
+        vi: "Sáng hôm qua sương mù dày đặc bao phủ trên đường đèo, nhưng đến trưa mặt trời lại tỏa nắng ấm áp khắp thung lũng.",
+        hints: {
+          subject: "Vế 1: Thick fog / Vế 2: the sun",
+          verb: "Vế 1: covered / Vế 2: shone warmly",
+          adverbial: "Vế 1: yesterday morning + on the mountain pass / Vế 2: by noon + across the valley"
+        },
+        vocab: ["thick fog (sương mù dày đặc)", "mountain pass (đường đèo)", "by noon (đến trưa)", "shine warmly (tỏa nắng ấm áp)", "across the valley (khắp thung lũng)"],
+        modelEn: "Yesterday morning thick fog covered the mountain pass, but by noon the sun shone warmly across the valley.",
+        acceptedAlternatives: [
+          "Thick fog covered the mountain pass yesterday morning, but the sun shone warmly across the valley by noon."
+        ],
+        keywords: ["yesterday", "morning", "thick", "fog", "covered", "mountain", "pass", "but", "noon", "sun", "shone", "warmly", "valley"]
+      },
+
+      // --- TẦNG 1: CÂU ĐƠN MỞ RỘNG TOÀN DIỆN (4 CÂU MỚI) ---
+      {
+        id: "t1-12",
+        tier: "1",
+        focus: "Mở rộng Chủ ngữ + Động từ + Trạng ngữ cách thức/nơi chốn/thời gian",
+        vi: "Những ngư dân địa phương cần mẫn kéo lưới đầy cá tươi lên bờ biển vào lúc bình minh.",
+        hints: {
+          subject: "Hardworking local fishermen",
+          verb: "pull nets full of fresh fish",
+          adverbial: "onto the beach + at dawn"
+        },
+        vocab: ["local fishermen (ngư dân địa phương)", "pull nets (kéo lưới)", "fresh fish (cá tươi)", "at dawn (vào lúc bình minh)"],
+        modelEn: "Hardworking local fishermen pull nets full of fresh fish onto the beach at dawn.",
+        acceptedAlternatives: [
+          "The hardworking local fishermen pull nets full of fresh fish onto the shore at dawn."
+        ],
+        keywords: ["hardworking", "local", "fishermen", "pull", "nets", "fresh", "fish", "beach", "shore", "dawn"]
+      },
+      {
+        id: "t1-13",
+        tier: "1",
+        focus: "Mở rộng Chủ ngữ cụm giới từ + Động từ khuyết thiếu + Trạng ngữ",
+        vi: "Một chế độ ăn uống cân bằng với nhiều rau xanh giúp tăng cường hệ miễn dịch hiệu quả trong mùa mưa.",
+        hints: {
+          subject: "A balanced diet with plenty of green vegetables",
+          verb: "helps boost the immune system",
+          adverbial: "effectively + during the rainy season"
+        },
+        vocab: ["balanced diet (chế độ ăn uống cân bằng)", "plenty of green vegetables (nhiều rau xanh)", "boost the immune system (tăng cường hệ miễn dịch)", "rainy season (mùa mưa)"],
+        modelEn: "A balanced diet with plenty of green vegetables helps boost the immune system effectively during the rainy season.",
+        acceptedAlternatives: [
+          "A balanced diet with lots of green vegetables helps strengthen the immune system effectively in the rainy season."
+        ],
+        keywords: ["balanced", "diet", "plenty", "green", "vegetables", "boost", "strengthen", "immune", "system", "effectively", "rainy", "season"]
+      },
+      {
+        id: "t1-14",
+        tier: "1",
+focus: "Mở rộng Động từ quá khứ + Trạng ngữ cách thức/mục đích",
+vi: "Các nhà nghiên cứu trẻ đã phân tích dữ liệu khảo sát một cách cẩn thận để tìm ra giải pháp tối ưu.",
+hints: {
+subject: "The young researchers",
+verb: "analyzed the survey data",
+adverbial: "carefully + to find the optimal solution"
+},
+vocab: ["researchers (nhà nghiên cứu)", "analyze survey data (phân tích dữ liệu khảo sát)", "optimal solution (giải pháp tối ưu)"],
+modelEn: "The young researchers analyzed the survey data carefully to find the optimal solution.",
+acceptedAlternatives: [
+"Young researchers carefully analyzed the survey data in order to find the best solution."
+],
+keywords: ["young", "researchers", "analyzed", "survey", "data", "carefully", "find", "optimal", "best", "solution"]
+},
+{
+id: "t1-15",
+tier: "1",
+focus: "Mở rộng Chủ ngữ + Trạng ngữ nơi chốn/thời gian",
+vi: "Lễ hội hoa xuân rực rỡ sắc màu tại quảng trường trung tâm thu hút hàng nghìn người dân đến tham quan mỗi tối.",
+hints: {
+subject: "The colorful spring flower festival at the central square",
+verb: "attracts thousands of residents to visit",
+adverbial: "every evening"
+},
+vocab: ["colorful spring flower festival (lễ hội hoa xuân rực rỡ)", "central square (quảng trường trung tâm)", "thousands of residents (hàng nghìn người dân)"],
+modelEn: "The colorful spring flower festival at the central square attracts thousands of residents to visit every evening.",
+acceptedAlternatives: [
+"The vibrant spring flower festival in the central square attracts thousands of local people every evening."
+],
+keywords: ["colorful", "vibrant", "spring", "flower", "festival", "central", "square", "attracts", "thousands", "residents", "every", "evening"]
+},
+// --- TẦNG 2: CÂU KÉP MỞ RỘNG TOÀN DIỆN (4 CÂU MỚI) ---
+{
+id: "t2-12",
+tier: "2A",
+focus: "Câu kép với 'so' + Mở rộng Chủ ngữ và Trạng ngữ",
+vi: "Chuyến bay buổi sáng bị hoãn hai tiếng do thời tiết xấu, vì vậy hành khách đã nghỉ ngơi tại phòng chờ sân bay.",
+hints: {
+subject: "Vế 1: The morning flight / Vế 2: the passengers",
+verb: "Vế 1: was delayed for two hours / Vế 2: rested",
+adverbial: "Vế 1: due to bad weather / Vế 2: in the airport lounge"
+},
+vocab: ["be delayed (bị hoãn)", "due to bad weather (do thời tiết xấu)", "passengers (hành khách)", "airport lounge (phòng chờ sân bay)"],
+modelEn: "The morning flight was delayed for two hours due to bad weather, so the passengers rested in the airport lounge.",
+acceptedAlternatives: [
+"The morning flight was delayed by two hours because of bad weather, so passengers rested at the airport lounge."
+],
+keywords: ["morning", "flight", "delayed", "two", "hours", "bad", "weather", "so", "passengers", "rested", "airport", "lounge"]
+},
+{
+id: "t2-13",
+tier: "2A",
+focus: "Câu kép với 'but' + Mở rộng Động từ và Trạng ngữ",
+vi: "Cuốn tiểu thuyết lịch sử đó có hơn năm trăm trang, nhưng tôi vẫn đọc xong trọn vẹn chỉ trong ba ngày nghỉ.",
+hints: {
+subject: "Vế 1: That historical novel / Vế 2: I",
+verb: "Vế 1: has over five hundred pages / Vế 2: still finished reading it completely",
+adverbial: "Vế 2: in just three days off"
+},
+vocab: ["historical novel (tiểu thuyết lịch sử)", "over five hundred pages (hơn năm trăm trang)", "completely (trọn vẹn)", "days off (ngày nghỉ)"],
+modelEn: "That historical novel has over five hundred pages, but I still finished reading it completely in just three days off.",
+acceptedAlternatives: [
+"That historical novel is over five hundred pages long, yet I still finished reading it in just three days off."
+],
+keywords: ["historical", "novel", "over", "five", "hundred", "pages", "but", "yet", "still", "finished", "reading", "three", "days", "off"]
+},
+{
+id: "t2-14",
+tier: "2A",
+focus: "Câu kép với 'and' + Mở rộng Chủ ngữ và Trạng ngữ đồng thời",
+vi: "Các tình nguyện viên trẻ phát nước uống miễn phí dọc đường chạy, và người dân địa phương cổ vũ nhiệt tình hai bên đường.",
+hints: {
+subject: "Vế 1: Young volunteers / Vế 2: local residents",
+verb: "Vế 1: handed out free drinking water / Vế 2: cheered enthusiastically",
+adverbial: "Vế 1: along the running route / Vế 2: on both sides of the road"
+},
+vocab: ["hand out free water (phát nước uống miễn phí)", "running route (đường chạy)", "cheer enthusiastically (cổ vũ nhiệt tình)", "both sides of the road (hai bên đường)"],
+modelEn: "Young volunteers handed out free drinking water along the running route, and local residents cheered enthusiastically on both sides of the road.",
+acceptedAlternatives: [
+"The young volunteers gave out free water along the running course, and local people cheered enthusiastically on both sides of the street."
+],
+keywords: ["young", "volunteers", "handed", "free", "water", "running", "route", "and", "local", "residents", "cheered", "enthusiastically", "both", "sides"]
+},
+{
+id: "t2-15",
+tier: "2A",
+focus: "Câu kép với 'or' + Mở rộng Động từ khuyết thiếu và Trạng ngữ",
+vi: "Bạn có thể đặt mua đặc sản địa phương trực tuyến qua ứng dụng, hoặc ghé thăm cửa hàng lưu niệm gần chợ trung tâm.",
+hints: {
+subject: "Vế 1: You / Vế 2: (you)",
+verb: "Vế 1: can order local specialties online / Vế 2: visit the souvenir shop",
+adverbial: "Vế 1: through the app / Vế 2: near the central market"
+},
+vocab: ["order online (đặt mua trực tuyến)", "local specialties (đặc sản địa phương)", "through the app (qua ứng dụng)", "souvenir shop (cửa hàng lưu niệm)", "central market (chợ trung tâm)"],
+modelEn: "You can order local specialties online through the app, or visit the souvenir shop near the central market.",
+acceptedAlternatives: [
+"You can order local specialties online via the app, or drop by the souvenir store near the central market."
+],
+keywords: ["can", "order", "local", "specialties", "online", "app", "or", "visit", "souvenir", "shop", "store", "near", "central", "market"]
+},
+// --- TẦNG 3: CÁC ĐOẠN VĂN HOÀN CHỈNH (4 ĐOẠN VĂN MỚI) ---
+{
+id: "t3-11",
+tier: "3",
+focus: "Đoạn văn về lợi ích của việc đọc sách trước khi đi ngủ",
+vi: "Đọc sách giấy khoảng hai mươi phút trước khi đi ngủ là một thói quen rất tốt cho trí não. Thay vì nhìn vào màn hình điện thoại sáng chói, việc lật từng trang sách giúp đôi mắt thư giãn và tâm trí bình yên hơn. Nhờ vậy, bạn sẽ dễ dàng chìm vào giấc ngủ sâu và thức dậy tỉnh táo vào sáng hôm sau.",
+hints: {
+subject: "Reading paper books / flipping through book pages / you",
+verb: "is a great habit / helps your eyes relax and your mind feel calmer / will easily fall into a deep sleep and wake up refreshed",
+adverbial: "for about twenty minutes before bed / instead of looking at a bright phone screen / the next morning"
+},
+vocab: ["paper books (sách giấy)", "bright phone screen (màn hình điện thoại sáng chói)", "flip through pages (lật từng trang sách)", "fall into a deep sleep (chìm vào giấc ngủ sâu)", "wake up refreshed (thức dậy tỉnh táo)"],
+modelEn: "Reading paper books for about twenty minutes before bed is a great habit for the brain. Instead of looking at a bright phone screen, flipping through book pages helps your eyes relax and your mind feel calmer. As a result, you will easily fall into a deep sleep and wake up refreshed the next morning.",
+acceptedAlternatives: [
+"Reading printed books for twenty minutes before going to sleep is a very good habit for your brain. Instead of staring at a bright smartphone screen, turning book pages helps relax your eyes and calm your mind. Consequently, you will fall asleep deeply and wake up refreshed the next morning."
+],
+keywords: ["reading", "books", "twenty", "minutes", "before", "bed", "habit", "brain", "instead", "phone", "screen", "eyes", "relax", "mind", "deep", "sleep", "wake", "refreshed", "morning"]
+},
+{
+id: "t3-12",
+tier: "3",
+focus: "Đoạn văn về chuyến tham quan một ngôi làng nghề truyền thống",
+vi: "Cuối tuần trước, lớp chúng tôi đã có chuyến tham quan thực tế tại một làng nghề làm gốm truyền thống ven sông. Tại đây, các nghệ nhân tận tình hướng dẫn chúng tôi cách nhào đất sét và tạo hình trên bàn xoay. Ai cũng hào hứng vì được tự tay làm ra một chiếc cốc gốm nhỏ xinh mang về làm kỷ niệm.",
+hints: {
+subject: "Last weekend, our class / local artisans / everyone",
+verb: "had a field trip / enthusiastically guided us / felt excited",
+adverbial: "at a traditional pottery village along the river / here / to take home as a souvenir"
+},
+vocab: ["field trip (chuyến tham quan thực tế)", "traditional pottery village (làng nghề làm gốm truyền thống)", "local artisans (nghệ nhân địa phương)", "knead clay (nhào đất sét)", "pottery wheel (bàn xoay làm gốm)", "souvenir (quà kỷ niệm)"],
+modelEn: "Last weekend, our class had a field trip to a traditional pottery village along the river. Here, local artisans enthusiastically guided us on how to knead clay and shape it on a pottery wheel. Everyone felt excited because they could make a cute little ceramic cup by hand to take home as a souvenir.",
+acceptedAlternatives: [
+"Last weekend, our class took a field trip to a traditional pottery village by the river. There, local artisans kindly showed us how to knead clay and shape it on a wheel. Everyone was excited to make a small ceramic cup by hand to bring home as a souvenir."
+],
+keywords: ["last", "weekend", "class", "field", "trip", "traditional", "pottery", "village", "river", "artisans", "guided", "clay", "wheel", "excited", "ceramic", "cup", "souvenir"]
+},
+{
+id: "t3-13",
+tier: "3",
+focus: "Đoạn văn về kỹ năng làm việc nhóm hiệu quả trong dự án",
+vi: "Làm việc nhóm hiệu quả đòi hỏi sự lắng nghe và tôn trọng ý kiến của từng thành viên. Khi mọi người phân chia công việc rõ ràng theo thế mạnh của mỗi cá nhân, tiến độ dự án sẽ diễn ra suôn sẻ hơn. Ngoài ra, việc trao đổi thẳng thắn giúp nhóm giải quyết nhanh các khó khăn phát sinh.",
+hints: {
+subject: "Effective teamwork / everyone / open communication",
+verb: "requires listening to and respecting / divides tasks clearly / helps the team quickly solve arising difficulties",
+adverbial: "according to each person's strengths / smoothly / in addition"
+},
+vocab: ["effective teamwork (làm việc nhóm hiệu quả)", "respect opinions (tôn trọng ý kiến)", "divide tasks clearly (phân chia công việc rõ ràng)", "strengths (thế mạnh)", "open communication (trao đổi thẳng thắn)"],
+modelEn: "Effective teamwork requires listening to and respecting the opinions of every member. When everyone divides tasks clearly according to each person's strengths, the project progress runs more smoothly. In addition, open communication helps the team quickly solve arising difficulties.",
+acceptedAlternatives: [
+"Effective teamwork requires listening to and respecting each member's opinions. When everyone assigns tasks clearly based on individual strengths, project progress goes more smoothly. Moreover, open communication helps the group solve unexpected problems quickly."
+],
+keywords: ["effective", "teamwork", "requires", "listening", "respecting", "opinions", "member", "divides", "tasks", "clearly", "strengths", "project", "smoothly", "open", "communication", "solve", "difficulties"]
+},
+{
+id: "t3-14",
+tier: "3",
+focus: "Đoạn văn về vẻ đẹp của một thành phố biển vào sáng sớm",
+vi: "Vào sáng sớm, thành phố biển mang một vẻ đẹp trong trẻo và yên bình hiếm thấy. Những tia nắng đầu tiên chiếu lấp lánh trên mặt nước xanh biếc trong khi từng con sóng nhỏ vỗ nhẹ vào bờ cát. Dọc theo công viên ven biển, người dân thong thả đi dạo và tận hưởng làn gió mát lành từ đại dương.",
+hints: {
+subject: "Early in the morning, the coastal city / the first rays of sunlight / local residents",
+verb: "has a rare, pure, and peaceful beauty / sparkle on the deep blue water / stroll leisurely and enjoy the cool ocean breeze",
+adverbial: "while small waves lap gently against the sandy shore / along the seaside park"
+},
+vocab: ["coastal city (thành phố biển)", "rays of sunlight (tia nắng)", "sparkle (chiếu lấp lánh)", "lap gently against the sandy shore (vỗ nhẹ vào bờ cát)", "stroll leisurely (thong thả đi dạo)", "ocean breeze (gió đại dương)"],
+modelEn: "Early in the morning, the coastal city has a rare, pure, and peaceful beauty. The first rays of sunlight sparkle on the deep blue water while small waves lap gently against the sandy shore. Along the seaside park, local residents stroll leisurely and enjoy the cool breeze from the ocean.",
+acceptedAlternatives: [
+"In the early morning, the seaside city has a rare, fresh, and peaceful beauty. The first sunbeams sparkle on the blue water while gentle waves wash onto the sandy beach. Along the coastal park, residents walk leisurely and enjoy the cool ocean breeze."
+],
+keywords: ["early", "morning", "coastal", "seaside", "city", "peaceful", "beauty", "sunlight", "sparkle", "blue", "water", "waves", "sandy", "shore", "beach", "park", "residents", "stroll", "walk", "breeze", "ocean"]
+}
+
+
+
+];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & AUDIO ENGINE (WEB SPEECH + WEB AUDIO API)
+    // =========================================================================
+
+    const appState = {
+      mainMode: "lessons", // 'lessons' | 'practice'
+      practiceFilter: "all", // 'all' | '1' | '2' | '3'
+      score: 0,
+      completedIds: new Set(),
+      resultsById: {}, // id -> { isCorrect, ratio, matched, missing, userText }
+      speechRate: 1.0,
+      selectedVoiceURI: "",
+      voices: [],
+      muted: false,
+      audioCtx: null
+    };
+
+    function getAudioContext() {
+      if (appState.muted) return null;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!appState.audioCtx) {
+        appState.audioCtx = new AudioContextClass();
+      }
+      if (appState.audioCtx.state === "suspended") {
+        appState.audioCtx.resume().catch(() => {});
+      }
+      return appState.audioCtx;
+    }
+
+    function playUiTap() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.055);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      } catch (_) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function playCheckChime(success) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const notes = success ? [523.25, 659.25, 783.99] : [349.23, 293.66];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = success ? "triangle" : "sine";
+          const start = now + idx * 0.09;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(success ? 0.09 : 0.07, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + (success ? 0.28 : 0.22));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.3);
+        });
+      } catch (_) {
+        // Ignore audio errors
+      }
+    }
+    function speakPraise(isCorrect, isPerfect = false) {
+      if (appState.muted || !("speechSynthesis" in window)) return;
+
+      const perfectPhrases = [
+        "Excellent! That was spot on!",
+        "Fantastic job! Perfect translation!",
+        "Brilliant work! Keep it up!",
+        "Outstanding! You nailed it!"
+      ];
+      const goodPhrases = [
+        "Great job! Well done!",
+        "Nice work! Very good!",
+        "Good job! You got it right!"
+      ];
+      const tryAgainPhrases = [
+        "Almost there, give it another try!",
+        "Good effort! Check the hints and try again."
+      ];
+
+      let list = tryAgainPhrases;
+      if (isCorrect) {
+        list = isPerfect ? perfectPhrases : goodPhrases;
+      }
+      const chosenText = list[Math.floor(Math.random() * list.length)];
+
+      // Chờ 450ms để tiếng chuông nhạc ngân xong rồi máy mới đọc lời khen
+      setTimeout(() => {
+        speakEnglish(chosenText);
+      }, 450);
+    }
+
+    function playCelebrationFanfare() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const chordNotes = [523.25, 659.25, 783.99, 1046.5];
+        chordNotes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const start = now + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.1, start + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.48);
+        });
+      } catch (_) {
+        // Ignore audio errors
+      }
+    }
+
+    function toggleMute() {
+      appState.muted = !appState.muted;
+      if (!appState.muted) {
+        playUiTap();
+      }
+      updateMuteButtons();
+    }
+
+    function updateMuteButtons() {
+      const icon = appState.muted ? "🔇" : "🔊";
+      const desktopLabel = appState.muted ? "Đã tắt hiệu ứng" : "Hiệu ứng bật";
+      const mobileLabel = appState.muted ? "Tắt" : "Âm thanh";
+
+      document.getElementById("mute-icon-desktop").textContent = icon;
+      document.getElementById("mute-label-desktop").textContent = desktopLabel;
+      document.getElementById("mute-icon-mobile").textContent = icon;
+      document.getElementById("mute-label-mobile").textContent = mobileLabel;
+    }
+
+    function showBanner(message, type = "info") {
+      const banner = document.getElementById("status-banner");
+      const styles = {
+        info: "bg-blue-50 border-blue-200 text-blue-900",
+        warn: "bg-amber-50 border-amber-200 text-amber-900",
+        success: "bg-emerald-50 border-emerald-200 text-emerald-900"
+      };
+      banner.className = `mb-5 px-4 py-3 rounded-2xl border text-sm font-medium animate-feedback ${styles[type] || styles.info}`;
+      banner.textContent = message;
+      banner.classList.remove("hidden");
+      clearTimeout(showBanner._timer);
+      showBanner._timer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 4200);
+    }
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) {
+        const sel = document.getElementById("voice-select");
+        sel.innerHTML = `<option value="">Trình duyệt không hỗ trợ đọc tiếng Anh</option>`;
+        return;
+      }
+
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      const englishVoices = allVoices.filter((v) => /^en(-|_|$)/i.test(v.lang));
+      appState.voices = englishVoices.length > 0 ? englishVoices : allVoices;
+
+      const selectEl = document.getElementById("voice-select");
+      const previousURI = appState.selectedVoiceURI;
+      selectEl.innerHTML = "";
+
+      if (appState.voices.length === 0) {
+        selectEl.innerHTML = `<option value="">Giọng mặc định hệ thống (en-US)</option>`;
+        return;
+      }
+
+      appState.voices.forEach((voice) => {
+        const opt = document.createElement("option");
+        opt.value = voice.voiceURI;
+        opt.textContent = `${voice.name} (${voice.lang})`;
+        selectEl.appendChild(opt);
+      });
+
+      const preferred =
+        appState.voices.find((v) => v.voiceURI === previousURI) ||
+        appState.voices.find((v) => /en-US/i.test(v.lang)) ||
+        appState.voices.find((v) => /en-GB/i.test(v.lang)) ||
+        appState.voices[0];
+
+      if (preferred) {
+        appState.selectedVoiceURI = preferred.voiceURI;
+        selectEl.value = preferred.voiceURI;
+      }
+
+      selectEl.onchange = (e) => {
+        appState.selectedVoiceURI = e.target.value;
+        playUiTap();
+      };
+    }
+
+    function updateSpeechRate(val) {
+      const parsed = parseFloat(val);
+      appState.speechRate = Number.isFinite(parsed) ? parsed : 1.0;
+      playUiTap();
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      playUiTap();
+    }
+
+    function speakEnglish(text) {
+      if (!text || !text.trim()) return;
+      if (!("speechSynthesis" in window)) {
+        showBanner("Trình duyệt của bạn không hỗ trợ Web Speech API để phát âm tiếng Anh.", "warn");
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = appState.speechRate;
+        utterance.pitch = 1.0;
+
+        const chosenVoice = appState.voices.find((v) => v.voiceURI === appState.selectedVoiceURI);
+        if (chosenVoice) {
+          utterance.voice = chosenVoice;
+          utterance.lang = chosenVoice.lang;
+        } else {
+          utterance.lang = "en-US";
+        }
+
+        utterance.onerror = () => {
+          showBanner("Không thể phát âm thanh lúc này. Hãy thử đổi giọng đọc hoặc kiểm tra âm lượng thiết bị.", "warn");
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (_) {
+        showBanner("Đã xảy ra lỗi khi phát âm thanh tiếng Anh.", "warn");
+      }
+    }
+
+    // =========================================================================
+    // 3. RENDER LESSONS (TAB 1)
+    // =========================================================================
+
+    function renderLessons() {
+      const container = document.getElementById("lessons-container");
+      container.innerHTML = "";
+
+              ["01", "02", "1", "2A", "2B", "3"].forEach((tierKey) => {
+
+        const meta = TIER_META[tierKey];
+        const tierLessons = LESSONS_DATA.filter((item) => item.tier === tierKey);
+
+        const sectionBlock = document.createElement("div");
+        sectionBlock.id = meta.anchorId;
+        sectionBlock.className = "space-y-4 scroll-mt-28";
+
+        const cardsHtml = tierLessons
+          .map((lesson, index) => {
+            const layersHtml = lesson.layers
+              .map(
+                (layer) => `
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3 py-2 px-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <span class="text-xs font-bold text-blue-700 shrink-0">${escapeHtml(layer.label)}:</span>
+                  <span class="text-sm font-medium text-slate-800">${escapeHtml(layer.text)}</span>
+                </div>
+              `
+              )
+              .join("");
+
+            return `
+              <article class="card-surface rounded-3xl p-5 sm:p-6 border-l-4 ${meta.accentBorder} flex flex-col justify-between gap-4">
+                <div class="space-y-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                      Ví dụ ${index + 1} • ${escapeHtml(lesson.tag)}
+                    </span>
+                  </div>
+
+                  <div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Câu / Đoạn tiếng Việt</div>
+                    <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                      “${escapeHtml(lesson.viSentence)}”
+                    </p>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Các tầng mở rộng cấu trúc</div>
+                    ${layersHtml}
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 space-y-3">
+                  <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Bản dịch tiếng Anh tự nhiên</span>
+                      <button
+                        type="button"
+                        data-speak="${encodeURIComponent(lesson.enModel)}"
+                        onclick="speakFromAttr(this)"
+                        class="btn-press px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-2xs"
+                      >
+                        <span>🔊</span>
+                        <span>Nghe đọc</span>
+                      </button>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-emerald-950 leading-relaxed">
+                      ${escapeHtml(lesson.enModel)}
+                    </p>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <strong class="text-slate-800">💡 Ghi nhớ:</strong> ${escapeHtml(lesson.note)}
+                  </p>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        sectionBlock.innerHTML = `
+          <div class="card-surface rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-extrabold ${meta.badgeClass}">
+                ${escapeHtml(meta.title)}
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-500">${tierLessons.length} bài mẫu phân tích</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              ${escapeHtml(meta.summary)}
+            </p>
+            <div class="mt-3.5 px-4 py-2.5 rounded-2xl bg-slate-900 text-slate-100 text-xs sm:text-sm font-mono overflow-x-auto">
+              Công thức gợi ý: ${escapeHtml(meta.formula)}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${cardsHtml}
+          </div>
+        `;
+
+        container.appendChild(sectionBlock);
+      });
+    }
+
+    // =========================================================================
+    // 4. TRANSLATION EVALUATOR & PRACTICE EXERCISES (TAB 2)
+    // =========================================================================
+
+    function normalizeEnglish(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/\bcan't\b/g, "cannot")
+        .replace(/\bwon't\b/g, "will not")
+        .replace(/\bdon't\b/g, "do not")
+        .replace(/\bdoesn't\b/g, "does not")
+        .replace(/\bdidn't\b/g, "did not")
+        .replace(/\bim\b/g, "i am")
+        .replace(/\bi'm\b/g, "i am")
+        .replace(/\bit's\b/g, "it is")
+        .replace(/\bthat's\b/g, "that is")
+        .replace(/\bthere's\b/g, "there is")
+        .replace(/\bthey're\b/g, "they are")
+        .replace(/\bwe're\b/g, "we are")
+        .replace(/\byou're\b/g, "you are")
+        .replace(/\bhe's\b/g, "he is")
+        .replace(/\bshe's\b/g, "she is")
+        .replace(/\blet's\b/g, "let us")
+        .replace(/\b've\b/g, " have")
+        .replace(/\b're\b/g, " are")
+        .replace(/\b'll\b/g, " will")
+        .replace(/\b'd\b/g, " would")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function tokenizeNormalized(normStr) {
+      const stopWords = new Set([
+        "a", "an", "the", "to", "of", "in", "on", "at", "for", "with", "from", "by", "and", "or", "but", "so", "is", "are", "was", "were"
+      ]);
+      const words = normStr ? normStr.split(" ") : [];
+      return {
+        all: words,
+        content: words.filter((w) => w.length > 1 && !stopWords.has(w))
+      };
+    }
+
+    function evaluateTranslation(userInput, exercise) {
+      const normUser = normalizeEnglish(userInput);
+      const candidates = [exercise.modelEn, ...(exercise.acceptedAlternatives || [])];
+      const normModels = candidates.map((c) => normalizeEnglish(c));
+
+      // Exact match check
+      if (normModels.includes(normUser)) {
+        return {
+          isCorrect: true,
+          scoreAwarded: 20,
+          similarityPercent: 100,
+          matchedKeywords: [...exercise.keywords],
+          missingKeywords: [],
+          feedbackTitle: "Xuất sắc! Bản dịch chuẩn xác và tự nhiên.",
+          feedbackDetail: "Câu tiếng Anh của bạn khớp sát với đáp án mẫu về cấu trúc và ý nghĩa."
+        };
+      }
+
+      const userTokens = tokenizeNormalized(normUser);
+      let bestRatio = 0;
+
+      normModels.forEach((mStr) => {
+        const mTokens = tokenizeNormalized(mStr);
+        const mSet = new Set(mTokens.content);
+        const uSet = new Set(userTokens.content);
+        if (mSet.size === 0) return;
+
+        let overlap = 0;
+        uSet.forEach((w) => {
+          if (mSet.has(w)) overlap += 1;
+        });
+
+        // Also check word bigrams for phrase order accuracy
+        const makeBigrams = (arr) => {
+          const set = new Set();
+          for (let i = 0; i < arr.length - 1; i++) {
+            set.add(`${arr[i]} ${arr[i + 1]}`);
+          }
+          return set;
+        };
+        const uBigram = makeBigrams(userTokens.all);
+        const mBigram = makeBigrams(mTokens.all);
+        let bigramMatches = 0;
+        uBigram.forEach((bg) => {
+          if (mBigram.has(bg)) bigramMatches += 1;
+        });
+
+        const contentScore = overlap / mSet.size;
+        const bigramScore = mBigram.size > 0 ? bigramMatches / Math.max(1, mBigram.size) : contentScore;
+        const combined = contentScore * 0.72 + bigramScore * 0.28;
+        if (combined > bestRatio) {
+          bestRatio = combined;
+        }
+      });
+
+      // Evaluate key structural/vocabulary elements defined on the exercise
+      const matchedKeywords = [];
+      const missingKeywords = [];
+      const userWordSet = new Set(userTokens.all);
+      const userJoined = ` ${normUser} `;
+
+      exercise.keywords.forEach((kw) => {
+        const normKw = normalizeEnglish(kw);
+        const isPresent = userWordSet.has(normKw) || userJoined.includes(` ${normKw} `);
+        if (isPresent) {
+          matchedKeywords.push(kw);
+        } else {
+          missingKeywords.push(kw);
+        }
+      });
+
+      const keywordRatio =
+        exercise.keywords.length > 0 ? matchedKeywords.length / exercise.keywords.length : bestRatio;
+      const finalRatio = Math.min(1, bestRatio * 0.55 + keywordRatio * 0.45);
+      const similarityPercent = Math.round(finalRatio * 100);
+
+      // Deduplicate similar missing options for cleaner feedback
+      const uniqueMissing = [...new Set(missingKeywords)].slice(0, 6);
+      const uniqueMatched = [...new Set(matchedKeywords)].slice(0, 8);
+
+      if (finalRatio >= 0.62 && matchedKeywords.length >= Math.ceil(exercise.keywords.length * 0.5)) {
+        return {
+          isCorrect: true,
+          scoreAwarded: similarityPercent >= 82 ? 20 : 15,
+          similarityPercent,
+          matchedKeywords: uniqueMatched,
+          missingKeywords: uniqueMissing,
+          feedbackTitle:
+            similarityPercent >= 82
+              ? "Rất tốt! Bản dịch sát nghĩa và đúng cấu trúc."
+              : "Đạt yêu cầu! Ý chính và từ khóa cốt lõi đã đúng.",
+          feedbackDetail:
+            uniqueMissing.length > 0
+              ? `Bạn có thể trau chuốt thêm các từ/cụm gợi ý: ${uniqueMissing.join(", ")}.`
+              : "Bạn đã truyền tải đầy đủ các thành phần chính của câu/đoạn."
+        };
+      }
+
+      return {
+        isCorrect: false,
+        scoreAwarded: 0,
+        similarityPercent,
+        matchedKeywords: uniqueMatched,
+        missingKeywords: uniqueMissing,
+        feedbackTitle:
+          similarityPercent >= 35
+            ? "Khá rồi, nhưng vẫn thiếu một số ý hoặc cấu trúc quan trọng."
+            : "Chưa sát nghĩa, hãy kiểm tra lại Chủ ngữ (S), Động từ (V) và Trạng ngữ (Adv).",
+        feedbackDetail:
+          uniqueMissing.length > 0
+            ? `Hãy thử bổ sung các từ khóa còn thiếu: ${uniqueMissing.join(", ")}.`
+            : "Hãy kiểm tra lại thì của động từ, trật tự trạng ngữ và từ nối."
+      };
+    }
+
+    function getFilteredExercises() {
+      if (appState.practiceFilter === "all") return EXERCISES_DATA;
+      return EXERCISES_DATA.filter((ex) => ex.tier === appState.practiceFilter);
+    }
+
+    function setPracticeFilter(filterVal) {
+      appState.practiceFilter = filterVal;
+      playUiTap();
+
+      document.querySelectorAll(".tier-filter-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-filter") === filterVal;
+        btn.className = active
+          ? "tier-filter-btn btn-press px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-xs"
+          : "tier-filter-btn btn-press px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      renderExercises();
+      updatePracticeStats();
+    }
+
+    function renderExercises() {
+      const container = document.getElementById("exercises-container");
+      const list = getFilteredExercises();
+      container.innerHTML = "";
+
+      list.forEach((ex, idx) => {
+        const meta = TIER_META[ex.tier];
+        const isDone = appState.completedIds.has(ex.id);
+        const savedResult = appState.resultsById[ex.id];
+        const initialText = savedResult ? savedResult.userText : "";
+
+        const card = document.createElement("article");
+        card.id = `exercise-card-${ex.id}`;
+        card.className = `card-surface rounded-3xl p-5 sm:p-6 space-y-4 transition ${
+          isDone ? "ring-2 ring-emerald-400/70 bg-emerald-50/15" : ""
+        }`;
+
+        card.innerHTML = `
+          <!-- Top Meta Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-xl border text-xs font-extrabold ${meta.badgeClass}">
+                ${escapeHtml(meta.title)}
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+                Câu ${idx + 1} • ${escapeHtml(ex.focus)}
+              </span>
+            </div>
+
+            <span id="status-pill-${ex.id}" class="px-3 py-1 rounded-full text-xs font-bold ${
+              isDone ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-500"
+            }">
+              ${isDone ? "✓ Đã đạt" : "Chưa hoàn thành"}
+            </span>
+          </div>
+
+          <!-- Vietnamese Prompt -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">
+              Văn bản tiếng Việt cần dịch
+            </div>
+            <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+              ${escapeHtml(ex.vi)}
+            </p>
+          </div>
+
+          <!-- Structural Hints (S / V / Adv) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-100">
+              <div class="font-extrabold text-blue-800 mb-0.5">Chủ ngữ (S) gợi ý</div>
+              <div class="text-slate-700 font-medium">${escapeHtml(ex.hints.subject)}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+              <div class="font-extrabold text-indigo-800 mb-0.5">Động từ (V) gợi ý</div>
+              <div class="text-slate-700 font-medium">${escapeHtml(ex.hints.verb)}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-teal-50/70 border border-teal-100">
+              <div class="font-extrabold text-teal-800 mb-0.5">Trạng ngữ (Adv) gợi ý</div>
+              <div class="text-slate-700 font-medium">${escapeHtml(ex.hints.adverbial)}</div>
+            </div>
+          </div>
+
+          <!-- User Translation Input -->
+          <div>
+            <label for="input-${ex.id}" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+              Bản dịch tiếng Anh của bạn:
+            </label>
+            <textarea
+              id="input-${ex.id}"
+              rows="${ex.tier === "3" ? 4 : 2}"
+              onkeydown="handleTextareaKeydown(event, '${ex.id}')"
+              placeholder="Nhập bản dịch tiếng Anh tại đây..."
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-white text-slate-900 text-sm sm:text-base font-medium leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >${escapeHtml(initialText)}</textarea>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="checkExercise('${ex.id}')"
+              class="btn-press px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-xs inline-flex items-center gap-1.5"
+            >
+              <span>✅</span>
+              <span>Kiểm tra</span>
+            </button>
+                        <button
+              type="button"
+              id="mic-btn-${ex.id}"
+              onclick="toggleDictation('${ex.id}')"
+              class="btn-press px-4 py-2.5 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-800 text-sm font-bold inline-flex items-center gap-1.5"
+              title="Đọc câu tiếng Anh của bạn để tự động điền vào ô"
+            >
+              <span id="mic-icon-${ex.id}">🎤</span>
+              <span id="mic-text-${ex.id}">Nói tiếng Anh</span>
+            </button>
+
+              <button
+              type="button"
+              onclick="toggleVocabHint('${ex.id}')"
+              class="btn-press px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-bold inline-flex items-center gap-1.5"
+            >
+              <span>💡</span>
+              <span>Gợi ý từ vựng</span>
+            </button>
+            <button
+              type="button"
+              onclick="toggleModelAnswer('${ex.id}')"
+              class="btn-press px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold inline-flex items-center gap-1.5"
+            >
+              <span>📖</span>
+              <span>Đáp án mẫu</span>
+            </button>
+          </div>
+
+          <!-- Vocab Hint Box -->
+          <div id="vocab-box-${ex.id}" class="hidden p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs sm:text-sm text-amber-950 animate-feedback">
+            <div class="font-extrabold mb-1.5">Từ vựng & cụm từ hữu ích:</div>
+            <div class="flex flex-wrap gap-2">
+              ${ex.vocab
+                .map(
+                  (v) =>
+                    `<span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 font-semibold">${escapeHtml(v)}</span>`
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <!-- Model Answer Box -->
+          <div id="model-box-${ex.id}" class="hidden p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 animate-feedback">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-indigo-900">Đáp án mẫu tiếng Anh</span>
+              <button
+                type="button"
+                data-speak="${encodeURIComponent(ex.modelEn)}"
+                onclick="speakFromAttr(this)"
+                class="btn-press px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <span>🔊</span>
+                <span>Nghe đáp án</span>
+              </button>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-indigo-950 leading-relaxed">
+              ${escapeHtml(ex.modelEn)}
+            </p>
+          </div>
+
+          <!-- Evaluation Feedback Box -->
+          <div id="feedback-box-${ex.id}" class="${savedResult ? "" : "hidden"}">
+            ${savedResult ? buildFeedbackHtml(savedResult, ex.modelEn) : ""}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function buildFeedbackHtml(res, modelEn) {
+      const boxStyle = res.isCorrect
+        ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+        : "bg-rose-50 border-rose-200 text-rose-950";
+
+      const matchedChips =
+        res.matchedKeywords.length > 0
+          ? res.matchedKeywords
+              .map(
+                (w) =>
+                  `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">✓ ${escapeHtml(w)}</span>`
+              )
+              .join("")
+          : `<span class="text-xs text-slate-500">Chưa ghi nhận từ khóa khớp</span>`;
+
+      const missingChips =
+        res.missingKeywords.length > 0
+          ? res.missingKeywords
+              .map(
+                (w) =>
+                  `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 text-xs font-semibold">• ${escapeHtml(w)}</span>`
+              )
+              .join("")
+          : `<span class="text-xs text-emerald-700 font-semibold">Không thiếu từ khóa trọng tâm nào!</span>`;
+
+      return `
+        <div class="p-4 rounded-2xl border ${boxStyle} space-y-3 animate-feedback">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-sm sm:text-base">${escapeHtml(res.feedbackTitle)}</div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-white/80 border border-current/15 text-xs font-extrabold">
+                Độ tương đồng: ${res.similarityPercent}%
+              </span>
+              <button
+                type="button"
+                data-speak="${encodeURIComponent(modelEn)}"
+                onclick="speakFromAttr(this)"
+                class="btn-press px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1"
+              >
+                <span>🔊</span>
+                <span>Nghe chuẩn</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(res.feedbackDetail)}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <div class="text-xs font-bold text-emerald-800 mb-1">Từ khóa đã dùng tốt:</div>
+              <div class="flex flex-wrap gap-1.5">${matchedChips}</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-rose-800 mb-1">Từ khóa / ý cần chú ý thêm:</div>
+              <div class="flex flex-wrap gap-1.5">${missingChips}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTextareaKeydown(event, id) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        checkExercise(id);
+      }
+    }
+
+    function checkExercise(id) {
+      const exercise = EXERCISES_DATA.find((item) => item.id === id);
+      if (!exercise) return;
+
+      const textarea = document.getElementById(`input-${id}`);
+      const userText = (textarea ? textarea.value : "").trim();
+
+      if (!userText) {
+        playCheckChime(false);
+        const fbBox = document.getElementById(`feedback-box-${id}`);
+        fbBox.className = "p-4 rounded-2xl border bg-amber-50 border-amber-300 text-amber-950 text-sm font-semibold animate-feedback";
+        fbBox.textContent = "Bạn hãy nhập bản dịch tiếng Anh vào ô trước khi bấm Kiểm tra nhé!";
+        fbBox.classList.remove("hidden");
+        return;
+      }
+
+      const result = evaluateTranslation(userText, exercise);
+      result.userText = userText;
+      appState.resultsById[id] = result;
+
+            const wasAlreadyDone = appState.completedIds.has(id);
+      if (result.isCorrect) {
+        appState.completedIds.add(id);
+        if (!wasAlreadyDone) {
+          appState.score += result.scoreAwarded;
+        }
+        const isPerfect = result.similarityPercent === 100;
+        playCheckChime(true, isPerfect);
+        speakPraise(true, isPerfect);
+        if (isPerfect) {
+          launchConfetti();
+        }
+      } else {
+        playCheckChime(false);
+        speakPraise(false, false);
+      }
+
+
+      const fbBox = document.getElementById(`feedback-box-${id}`);
+      fbBox.className = "";
+      fbBox.innerHTML = buildFeedbackHtml(result, exercise.modelEn);
+      fbBox.classList.remove("hidden");
+
+      const pill = document.getElementById(`status-pill-${id}`);
+      const card = document.getElementById(`exercise-card-${id}`);
+      if (appState.completedIds.has(id)) {
+        pill.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+        pill.textContent = "✓ Đã đạt";
+        card.classList.add("ring-2", "ring-emerald-400/70", "bg-emerald-50/15");
+      }
+
+      updatePracticeStats(true);
+    }
+
+    function toggleVocabHint(id) {
+      playUiTap();
+      const box = document.getElementById(`vocab-box-${id}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function toggleModelAnswer(id) {
+      playUiTap();
+      const box = document.getElementById(`model-box-${id}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function updatePracticeStats(justChecked = false) {
+      const filtered = getFilteredExercises();
+      const totalInView = filtered.length;
+      const doneInView = filtered.filter((item) => appState.completedIds.has(item.id)).length;
+      const percent = totalInView > 0 ? Math.round((doneInView / totalInView) * 100) : 0;
+
+      document.getElementById("score-display").textContent = `${appState.score} điểm`;
+      document.getElementById("completed-count-display").textContent = `${doneInView} / ${totalInView} câu`;
+      document.getElementById("progress-percent-text").textContent = `${percent}%`;
+      document.getElementById("progress-bar-fill").style.width = `${percent}%`;
+
+      const filterLabelMap = {
+        "01": `Mục A • ${totalInView} bài Câu đơn & Mở rộng từng phần`,
+        "02": `Mục B • ${totalInView} bài Câu kép & Mở rộng từng phần`,
+        
+        all: `Hiển thị tất cả ${totalInView} bài tập (3 tầng)`,
+        "1": `Tầng 1 • ${totalInView} bài câu đơn mở rộng`,
+        "2A": `Tầng 2A • ${totalInView} bài câu kép mở rộng`,
+        "2B": "Tầng 2B • " + totalInView + " bài Câu phức", 
+        "3": `Tầng 3 • ${totalInView} bài đoạn văn`
+      };
+      document.getElementById("filter-item-count").textContent = filterLabelMap[appState.practiceFilter] || "";
+
+      const banner = document.getElementById("set-completed-banner");
+      const allCompletedInView = totalInView > 0 && doneInView === totalInView;
+      const wasHidden = banner.classList.contains("hidden");
+
+      if (allCompletedInView) {
+        banner.classList.remove("hidden");
+        if (justChecked && wasHidden) {
+          playCelebrationFanfare();
+          launchConfetti();
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function resetPracticeProgress() {
+      playUiTap();
+      const filtered = getFilteredExercises();
+      filtered.forEach((item) => {
+        appState.completedIds.delete(item.id);
+        delete appState.resultsById[item.id];
+      });
+      renderExercises();
+      updatePracticeStats(false);
+      showBanner("Đã đặt lại trạng thái cho nhóm bài tập đang chọn.", "info");
+    }
+
+    function triggerCelebration() {
+      playCelebrationFanfare();
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const colors = ["#2563eb", "#4f46e5", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        const size = 7 + Math.random() * 8;
+        const left = Math.random() * 100;
+        const drift = (Math.random() - 0.5) * 180;
+        const duration = 1.7 + Math.random() * 1.3;
+        const delay = Math.random() * 0.25;
+
+        piece.style.left = `${left}vw`;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size * 0.65}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty("--drift-x", `${drift}px`);
+        piece.style.setProperty("--duration", `${duration}s`);
+        piece.style.animationDelay = `${delay}s`;
+
+        document.body.appendChild(piece);
+        setTimeout(() => {
+          piece.remove();
+        }, (duration + delay + 0.2) * 1000);
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & HELPERS
+    // =========================================================================
+
+    function setMainMode(mode) {
+      appState.mainMode = mode;
+      playUiTap();
+
+      const lessonsSec = document.getElementById("lessons-section");
+      const practiceSec = document.getElementById("practice-section");
+      const lessonsBtn = document.getElementById("mode-lessons-btn");
+      const practiceBtn = document.getElementById("mode-practice-btn");
+
+      if (mode === "lessons") {
+        lessonsSec.classList.remove("hidden");
+        practiceSec.classList.add("hidden");
+        lessonsBtn.className =
+          "btn-press flex-1 md:flex-initial px-4 sm:px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold bg-blue-600 text-white shadow-xs transition";
+        practiceBtn.className =
+          "btn-press flex-1 md:flex-initial px-4 sm:px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold text-slate-700 hover:text-slate-950 transition";
+        lessonsBtn.setAttribute("aria-selected", "true");
+        practiceBtn.setAttribute("aria-selected", "false");
+      } else {
+        lessonsSec.classList.add("hidden");
+        practiceSec.classList.remove("hidden");
+        practiceBtn.className =
+          "btn-press flex-1 md:flex-initial px-4 sm:px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold bg-blue-600 text-white shadow-xs transition";
+        lessonsBtn.className =
+          "btn-press flex-1 md:flex-initial px-4 sm:px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold text-slate-700 hover:text-slate-950 transition";
+        practiceBtn.setAttribute("aria-selected", "true");
+        lessonsBtn.setAttribute("aria-selected", "false");
+        updatePracticeStats(false);
+      }
+    }
+
+    function speakFromAttr(btnEl) {
+      const encoded = btnEl.getAttribute("data-speak") || "";
+      try {
+        speakEnglish(decodeURIComponent(encoded));
+      } catch (_) {
+        speakEnglish(encoded);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    // =========================================================================
+    // 6. SPEECH-TO-TEXT (NHẬP GIỌNG NÓI TIẾNG ANH VÀO Ô DỊCH)
+    // =========================================================================
+    let activeDictationRec = null;
+    let activeDictationId = null;
+
+    function stopActiveDictation() {
+      if (activeDictationRec) {
+        try { activeDictationRec.stop(); } catch (_) {}
+        activeDictationRec = null;
+      }
+      if (activeDictationId) {
+        const btn = document.getElementById(`mic-btn-${activeDictationId}`);
+        const icon = document.getElementById(`mic-icon-${activeDictationId}`);
+        const txt = document.getElementById(`mic-text-${activeDictationId}`);
+        if (btn) btn.className = "btn-press px-4 py-2.5 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-800 text-sm font-bold inline-flex items-center gap-1.5";
+        if (icon) icon.textContent = "🎤";
+        if (txt) txt.textContent = "Nói tiếng Anh";
+        activeDictationId = null;
+      }
+    }
+
+    function toggleDictation(id) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showBanner("Trình duyệt chưa hỗ trợ nhập giọng nói (Hãy dùng Google Chrome hoặc Microsoft Edge).", "warn");
+        return;
+      }
+
+      // Nếu đang thu âm chính câu này thì bấm lần nữa để dừng
+      if (activeDictationId === id) {
+        stopActiveDictation();
+        return;
+      }
+
+      // Dừng micro câu khác nếu đang mở
+      stopActiveDictation();
+      playUiTap();
+
+      const textarea = document.getElementById(`input-${id}`);
+      const btn = document.getElementById(`mic-btn-${id}`);
+      const icon = document.getElementById(`mic-icon-${id}`);
+      const txt = document.getElementById(`mic-text-${id}`);
+
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.continuous = true;
+      rec.interimResults = true;
+
+      activeDictationRec = rec;
+      activeDictationId = id;
+
+      let baseContent = textarea ? textarea.value.trim() : "";
+      let finalSpoken = "";
+
+      rec.onstart = () => {
+        if (btn) btn.className = "btn-press px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-bold inline-flex items-center gap-1.5 animate-pulse shadow-sm";
+        if (icon) icon.textContent = "⏹";
+        if (txt) txt.textContent = "Đang nghe... (Bấm dừng)";
+      };
+
+      rec.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalSpoken += (finalSpoken ? " " : "") + transcript.trim();
+          } else {
+            interim += transcript;
+          }
+        }
+        const fullSpoken = (finalSpoken + (interim ? " " + interim.trim() : "")).trim();
+        if (textarea) {
+          textarea.value = baseContent ? `${baseContent} ${fullSpoken}` : fullSpoken;
+        }
+      };
+
+      rec.onerror = (event) => {
+        if (event.error === "not-allowed") {
+          showBanner("Bạn cần cấp quyền truy cập Micro cho trình duyệt để sử dụng tính năng nói tiếng Anh.", "warn");
+        }
+        stopActiveDictation();
+      };
+
+      rec.onend = () => {
+        if (activeDictationId === id) {
+          stopActiveDictation();
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (_) {
+        stopActiveDictation();
+      }
+    }
+    function toggleGuideModal(show) {
+      playUiTap();
+      const modal = document.getElementById("guide-modal");
+      if (!modal) return;
+      if (show) {
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    // Initialize application on DOM ready
+    document.addEventListener("DOMContentLoaded", () => {
+      updateMuteButtons();
+      renderLessons();
+      renderExercises();
+      updatePracticeStats(false);
+
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      } else {
+        loadVoices();
+      }
+    });
+  </script>
+</body>
+</html>
